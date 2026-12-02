@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.starscope</groupId>
+        <artifactId>starscope-workbench</artifactId>
+        <version>1.0.0-SNAPSHOT</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+
+    <artifactId>starscope-workbench-agent-core</artifactId>
+    <name>starscope-workbench-agent-core</name>
+    <description>Agent 定义与注册、Prompt 模板、分布式状态后端、Tool 声明</description>
+
+    <dependencies>
+        <!-- HarnessAgent / ReActAgent / Toolkit / SubagentDeclaration -->
+        <dependency>
+            <groupId>io.agentscope</groupId>
+            <artifactId>agentscope-harness</artifactId>
+        </dependency>
+
+        <!--
+          2.0 的状态后端已从 agentscope-extensions-session-* 迁移到 distributed store：
+          agentscope-extensions-session-redis / -mysql 停留在 2.0.0-RC1，2.0.5 不再发布。
+        -->
+        <dependency>
+            <groupId>io.agentscope</groupId>
+            <artifactId>agentscope-extensions-redis</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.agentscope</groupId>
+            <artifactId>agentscope-extensions-postgresql</artifactId>
+        </dependency>
+
+        <!-- @ConfigurationProperties / @ConditionalOnProperty 等配置装配能力 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+    </dependencies>
+</project>

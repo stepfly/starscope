@@ -1,0 +1,2018 @@
+{
+  "generated": "2026-12-02T17:28:49",
+  "journal_root": "D:/study/01_project/work/starscope/starscope-workbench/dev-journal",
+  "count": 86,
+  "entries": [
+    {
+      "path": "00-overview/项目总览.md",
+      "type": "overview",
+      "title": "项目总览",
+      "fm": {
+        "type": "overview",
+        "project": "starscope-workbench",
+        "created": "2026-12-01",
+        "updated": "2026-12-02",
+        "tags": [
+          "overview",
+          "project"
+        ]
+      },
+      "snippet": "# 项目总览 ## 基本信息 - 项目名称：starscope-workbench - 技术栈：AgentScope Java 2.0.5 / Spring Boot 3.4.5 / JDK 17 / Maven 多模块 / PostgreSQL - 开发过程记录：仓库内 dev-journal Markdown；不访问 Basic Memory 或 Obsidian vault ## 活跃上下文 - **最近进展**：M0-1 至 M0-5 全部锁定（spec-locked）；M0-6 Gate A-G 已锁定，待 Gate H 模块最终确认。 - **当前焦点**：确认锁定 M0-6 结构化结果输出模块（Gate H）。 - **下一步**：完成 M0-5 Gate A-H，再依次澄清 M0-6 结构化输出、M0-7 报告生成；全部模块确认后生成 M0 需求说明书。 ## 模块地图 | 模块 | 当前状态 | |------|---------| | M0-1 模型连接配置 | spec-locked, implementation pending | | M0-2 聊天与会话 |",
+      "mtime": "2026-12-02T17:28:44",
+      "links": []
+    },
+    {
+      "path": "01-modules/M0-1-模型配置与聊天闭环.md",
+      "type": "module",
+      "title": "M0-1-模型配置与聊天闭环",
+      "fm": {
+        "type": "module",
+        "module_id": "M0-1",
+        "status": "in-progress",
+        "changes": [],
+        "iterations": "6",
+        "sessions": "6",
+        "last_touched": "2026-12-01",
+        "open_issues": "0",
+        "tags": [
+          "module",
+          "m0"
+        ]
+      },
+      "snippet": "# M0-1 模型配置与聊天闭环 ## 描述 M0 首期支持员工在页面维护个人模型配置，测试成功后保存并选择默认模型，使用 AG-UI 进行流式聊天；管理员维护的配置仅管理员本人可用。 ## 已锁定约束 - 首批 Provider/API：DashScope 原生、OpenAI Compatible 的 Chat Completions、Anthropic Compatible 的 Anthropic Messages；OpenAI Responses API 延后。 - 配置字段：名称、Provider、API 类型、模型标识、服务地址、API Key、是否默认。 - 服务地址可留空，使用 Provider 默认地址；自定义地址支持 HTTP/HTTPS，由独立出口代理负责网络隔离。 - API Key 必填、加密保存，读取只返回 `apiKeyConfigured`；编辑时必须重新输入。 - 新建或修改必须用固定测试消息获得有效模型响应才保存；固定超时 10 秒，不自动重试。 - 测试失败不保存；修改失败保留旧配置并清空未保存修改。 - 每位员工可保存多个个人配置并选择默认配置；删",
+      "mtime": "2026-12-01T18:50:05",
+      "links": [
+        "16-35-m0需求澄清",
+        "17-15-m0配置api规则",
+        "D-001-dynamic-model-routing",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "01-modules/M0-2-聊天与会话.md",
+      "type": "module",
+      "title": "M0-2-聊天与会话",
+      "fm": {
+        "type": "module",
+        "module_id": "M0-2",
+        "status": "in-progress",
+        "changes": [],
+        "iterations": "7",
+        "sessions": "7",
+        "last_touched": "2026-12-02",
+        "open_issues": "0",
+        "tags": [
+          "module",
+          "m0",
+          "chat"
+        ]
+      },
+      "snippet": "# M0-2 聊天与会话 ## 描述 为内部员工提供统一的 AG-UI 流式文本对话和会话历史；解决员工在多个 AI 工具之间切换的问题。文件上传、知识库、多 Agent、结构化输出和报告生成已纳入 M0 总范围，但作为独立模块另行澄清。 ## 已锁定约束 - 主路径：选择模型 → 新建/选择会话 → 发送文本 → 查看流式回复 → 停止或继续。 - 会话操作：新建、列出、打开、重命名、删除；默认标题“新对话”，新建即落库。 - 会话允许逐轮切换模型；发送时固定该轮的模型配置。 - 会话字段已确认：session_id/threadId、tenant_id、owner_user_id、title、当前 model_connection_id、created_at、updated_at、last_message_at。 - 消息字段已确认：message_id、session_id、sequence_no、role、content、status；记录用户消息模型配置和助手回复的模型元数据快照，不保存 API Key。 - 一会话 FIFO 队列最多 3 条；每用户最多 3 个运行会话；超",
+      "mtime": "2026-12-02T09:21:26",
+      "links": [
+        "08-51-m0聊天gate-e锁定",
+        "09-11-m0聊天gate-g访问契约",
+        "09-18-m0聊天gate-g存储ui契约",
+        "09-20-m0聊天模块锁定",
+        "17-30-m0聊天规则",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "01-modules/M0-3-文件上传.md",
+      "type": "module",
+      "title": "M0-3-文件上传",
+      "fm": {
+        "type": "module",
+        "module_id": "M0-3",
+        "status": "spec-locked",
+        "changes": [],
+        "iterations": "26",
+        "sessions": "26",
+        "last_touched": "2026-12-02",
+        "open_issues": "0",
+        "tags": [
+          "module",
+          "m0",
+          "upload"
+        ]
+      },
+      "snippet": "# M0-3 文件上传 ## 描述 为内部员工提供统一的文件上传入口，文件可供聊天、知识库和任务材料引用；支持个人私有与租户共享。解决同一文件在聊天、知识库和任务中反复上传、难以复用的问题。本模块负责接收、校验、存储和文件清单；解析、向量化及任务处理由下游模块负责。 ## 迭代记录 | 次数 | 日期 | 意图 | 结果 | |------|------|------|------| | 1 | 2026-12-02 | 锁定文件上传模块定位（Gate A） | completed | | 2 | 2026-12-02 | 锁定文件对象字段及状态（Gate B） | completed | | 3 | 2026-12-02 | 锁定上传状态与权限流转（Gate C） | completed | | 4 | 2026-12-02 | 锁定文件库和文件选择器交互（Gate D） | completed | | 5 | 2026-12-02 | 锁定上传限制、安全校验和删除策略（Gate E） | completed | | 6 | 2026-12-02 | 锁定上传恢复和后台清理边界（Ga",
+      "mtime": "2026-12-02T14:43:21",
+      "links": [
+        "09-21-m0文件上传gate-a",
+        "09-33-m0上传gate-a锁定",
+        "09-35-m0文件对象字段",
+        "09-38-m0文件字段来源",
+        "09-52-m0文件gate-c流转",
+        "09-59-m0文件gate-d入口",
+        "10-05-m0文件gate-d交互",
+        "10-57-m0文件上传gate-e边界",
+        "11-04-m0文件上传gate-e锁定",
+        "13-50-m0文件gate-f恢复策略",
+        "14-15-m0文件gate-f锁定",
+        "14-19-m0文件gate-g路径引用",
+        "14-36-m0文件gate-g表错误",
+        "14-40-m0文件gate-g完成",
+        "14-42-m0文件模块锁定",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "01-modules/M0-4-知识库问答.md",
+      "type": "module",
+      "title": "M0-4-知识库问答",
+      "fm": {
+        "type": "module",
+        "module_id": "M0-4",
+        "status": "spec-locked",
+        "changes": [],
+        "iterations": "10",
+        "sessions": "9",
+        "last_touched": "2026-12-02",
+        "open_issues": "0",
+        "tags": [
+          "module",
+          "m0",
+          "knowledge"
+        ]
+      },
+      "snippet": "# M0-4 知识库问答 ## 描述 面向内部员工，用自然语言查询上传并纳入知识库的内部文档，获得带来源依据的回答；解决员工在分散文件中手工查找、难以快速确认答案和出处的问题。个人/租户权限沿用文件范围。知识库负责选择文件、解析/分段、向量索引、检索和带来源回答；上传、任务编排、报告生成归其他模块。 ## 已锁定对象与边界 - 支持多个知识库：PERSONAL/TENANT；同一范围名称唯一，trim 后 1–100 字符。 - 知识库字段：knowledge_base_id、tenant_id、owner_user_id、visibility_scope、name、description、vector_collection_name（服务端内部，不返回 API）、created_at、updated_at。 - 创建请求 name、可选 description、visibilityScope；PERSONAL 默认，TENANT 仅 ADMIN 创建；允许空库。个人库 owner 管理；TENANT 库 ADMIN 管理，同租户员工可查询/问答。 - 租户级检索配置：embeddin",
+      "mtime": "2026-12-02T17:03:09",
+      "links": [
+        "14-48-m0知识库gate-a锁定",
+        "14-55-m0知识库gate-b对象",
+        "15-20-m0知识库gate-c锁定",
+        "15-22-m0知识库gate-d锁定",
+        "15-25-m0知识库gate-e锁定",
+        "15-30-m0知识库gate-f锁定",
+        "15-40-m0知识库milvus隔离",
+        "16-20-m0知识库gate-g契约",
+        "16-22-m0知识库gate-g页面清理",
+        "16-57-m0知识库gate-g锁定",
+        "17-02-m0知识库模块锁定",
+        "D-002-milvus-per-knowledge-base",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "01-modules/M0-5-多Agent任务编排.md",
+      "type": "module",
+      "title": "M0-5-多Agent任务编排",
+      "fm": {
+        "type": "module",
+        "module_id": "M0-5",
+        "status": "spec-locked",
+        "changes": [],
+        "iterations": "9",
+        "sessions": "1",
+        "last_touched": "2026-12-02",
+        "open_issues": "0",
+        "tags": [
+          "module",
+          "m0",
+          "orchestration"
+        ]
+      },
+      "snippet": "# M0-5 多 Agent 任务编排 ## 描述 面向内部员工的复杂多步骤任务，由编排器拆解并调度多个 Agent（内置 + 外部 A2A）执行，员工确认计划后后台运行，过程可见、结果可追溯。实现基于 orchestration 模块的 Subagent/Reactor，不使用 2.0 已删除的 Pipeline API。 ## 已锁定对象与边界（Gate A） - 用户：内部员工；任务独立于聊天会话，后台执行，离开页面可继续。 - 主路径：自然语言任务 → 编排器生成执行计划 → 员工确认 → 多 Agent 串/并行执行 → 汇总结果 → 持久化可回看。 - Agent 来源：内置 Agent 为基础执行单元；外部 A2A Agent 纳入 M0 范围。 - 计划生成后必须由员工确认再执行；每用户最多 3 个运行任务（沿用 M0-2 上限）。 - 边界：编排负责计划生成、调度、状态机、事件推送、失败/取消处理；文件、知识库、结构化输出、报告分别由 M0-3/M0-4/M0-6/M0-7 负责。 ## 已锁定数据对象与状态机（Gate B） - 对象：workbench_task、",
+      "mtime": "2026-12-02T17:19:19",
+      "links": [
+        "17-02-m0知识库模块锁定",
+        "17-03-m0多agent-gate-a",
+        "17-08-m0多agent-gate-a锁定",
+        "17-09-m0多agent-gate-b",
+        "17-10-m0多agent-gate-b锁定",
+        "17-10-m0多agent-gate-c",
+        "17-13-m0多agent-gate-c锁定",
+        "17-13-m0多agent-gate-d",
+        "17-14-m0多agent-gate-d锁定",
+        "17-14-m0多agent-gate-e",
+        "17-15-m0多agent-gate-e锁定",
+        "17-15-m0多agent-gate-f",
+        "17-16-m0多agent-gate-f锁定",
+        "17-16-m0多agent-gate-g",
+        "17-17-m0多agent-gate-g锁定",
+        "17-17-m0多agent-gate-h",
+        "17-18-m0多agent模块锁定",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "01-modules/M0-6-结构化结果输出.md",
+      "type": "module",
+      "title": "M0-6-结构化结果输出",
+      "fm": {
+        "type": "module",
+        "module_id": "M0-6",
+        "status": "in-progress",
+        "changes": [],
+        "iterations": "8",
+        "sessions": "1",
+        "last_touched": "2026-12-02",
+        "open_issues": "1",
+        "tags": [
+          "module",
+          "m0",
+          "structured-output"
+        ]
+      },
+      "snippet": "# M0-6 结构化结果输出 ## 描述 为聊天回复与任务结果提供固定结构输出（模板选择 → 模型按模板生成 → 校验 → 结构化展示与存储），供员工复核与 M0-7 报告生成消费。 ## 已锁定定位与边界（Gate A） - 用户与场景：员工需要可复用、可核对的固定结构结果（信息提取、对比表、要点/待办），供复核与 M0-7 报告消费。 - 主路径：聊天/任务中选择模板 → 模型生成 → 校验/修复 → 结构化展示并保存 → M0-7 消费。 - 模板仅 ADMIN 预定义，员工只选用；M0 不做用户自定义 Schema。 - 聊天与任务均支持；员工主动选择模板，不自动识别。 - 边界：M0-6 负责模板、生成约束、校验、渲染、存储；不做文件/知识库/编排与报告排版导出。 ## 已锁定数据对象（Gate B） - output_template：租户级、ADMIN 维护、name 唯一、version 递增、schema_definition/field_order JSONB、仅禁用不删除；历史结果存 schema 快照。 - Schema 子集：object 根 + string",
+      "mtime": "2026-12-02T17:28:43",
+      "links": [
+        "17-18-m0多agent模块锁定",
+        "17-18-m0结构化-gate-a",
+        "17-20-m0结构化-gate-a锁定",
+        "17-20-m0结构化-gate-b",
+        "17-21-m0结构化-gate-b锁定",
+        "17-21-m0结构化-gate-c",
+        "17-22-m0结构化-gate-c锁定",
+        "17-22-m0结构化-gate-d",
+        "17-25-m0结构化-gate-d锁定",
+        "17-25-m0结构化-gate-e",
+        "17-25-m0结构化-gate-e锁定",
+        "17-25-m0结构化-gate-f",
+        "17-27-m0结构化-gate-f锁定",
+        "17-27-m0结构化-gate-g",
+        "17-28-m0结构化-gate-g锁定",
+        "17-28-m0结构化-gate-h",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "02-logs/2026-12-01.md",
+      "type": "log",
+      "title": "2026-12-01",
+      "fm": {
+        "type": "log",
+        "date": "2026-12-01",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 2026-12-01 开发日志 ## 记录 - [16:35] **[M0-1-模型配置与聊天闭环]** intent: 启动 M0 开发并锁定需求 | 要点: 取消 Basic Memory 访问，确认 PostgreSQL、个人模型配置、DashScope/OpenAI 兼容接口和测试成功后保存 | 结果: pending → [[16-35-m0需求澄清]] - [16:40] **[M0-1-模型配置与聊天闭环]** intent: 锁定 Provider 与 API 类型矩阵 | 要点: DashScope 原生、OpenAI Chat Completions、Anthropic Messages；Responses API 延后；固定测试消息 | 结果: pending → [[16-40-m0协议矩阵]] - [16:50] **[M0-1-模型配置与聊天闭环]** intent: 锁定自定义地址网络边界 | 要点: HTTP/HTTPS 任意地址由独立出口代理隔离；应用不做地址白名单 | 结果: pending → [[16-50-m0网络边界]] - [17:00",
+      "mtime": "2026-12-01T18:50:05",
+      "links": [
+        "16-35-m0需求澄清",
+        "16-40-m0协议矩阵",
+        "16-50-m0网络边界",
+        "17-00-m0存储契约",
+        "17-15-m0配置api规则",
+        "17-30-m0聊天规则",
+        "18-47-m0当前门禁状态"
+      ]
+    },
+    {
+      "path": "02-logs/2026-12-02.md",
+      "type": "log",
+      "title": "2026-12-02",
+      "fm": {
+        "type": "log",
+        "date": "2026-12-02",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 2026-12-02 开发日志 ## 记录 - [08:51] **[M0-2-聊天与会话]** intent: 锁定聊天模块 Gate E | 要点: 纯空白消息拒绝并提示不能为空；有个人默认模型时新会话自动预选 | 结果: pending → [[08-51-m0聊天gate-e锁定]] - [08:56] **[M0-2-聊天与会话]** intent: 锁定聊天模块 Gate F | 要点: 浏览器断开取消模型调用；数据库运行中断连时停止并标记失败/中止 | 结果: pending → [[08-56-m0聊天gate-f锁定]] - [09:02] **[M0-2-聊天与会话]** intent: 确认 Gate G API 和消息表草案 | 要点: 接受 REST 会话管理、AG-UI 流式发送和持久化消息字段 | 结果: pending → [[09-02-m0聊天gate-g契约]] - [09:11] **[M0-2-聊天与会话]** intent: 锁定聊天 REST 字段与访问控制 | 要点: 确认创建/列表响应、稳定游标分页及 tenant/user 服务端",
+      "mtime": "2026-12-02T17:28:42",
+      "links": [
+        "08-51-m0聊天gate-e锁定",
+        "08-56-m0聊天gate-f锁定",
+        "09-02-m0聊天gate-g契约",
+        "09-11-m0聊天gate-g访问契约",
+        "09-14-m0聊天gate-g错误契约",
+        "09-18-m0聊天gate-g存储ui契约",
+        "09-20-m0聊天模块锁定",
+        "09-21-m0文件上传gate-a",
+        "09-25-m0上传定位",
+        "09-29-m0上传痛点",
+        "09-33-m0上传gate-a锁定",
+        "09-35-m0文件对象字段",
+        "09-38-m0文件字段来源",
+        "09-52-m0文件gate-c流转",
+        "09-59-m0文件gate-d入口",
+        "10-05-m0文件gate-d交互",
+        "10-57-m0文件上传gate-e边界",
+        "11-04-m0文件上传gate-e锁定",
+        "11-24-m0文件上传gate-f待确认",
+        "11-30-m0文件gate-f恢复策略",
+        "13-50-m0文件gate-f恢复策略",
+        "14-15-m0文件gate-f锁定",
+        "14-19-m0文件gate-g路径引用",
+        "14-36-m0文件gate-g表错误",
+        "14-40-m0文件gate-g完成",
+        "14-42-m0文件模块锁定",
+        "14-42-m0知识库gate-a",
+        "14-47-m0知识库gate-a复述",
+        "14-48-m0知识库gate-a锁定",
+        "14-55-m0知识库gate-b对象",
+        "15-00-m0知识库生命周期",
+        "15-05-m0知识库gate-b状态",
+        "15-14-m0知识库gate-c规则",
+        "15-20-m0知识库gate-c锁定",
+        "15-22-m0知识库gate-d锁定",
+        "15-25-m0知识库gate-e锁定",
+        "15-30-m0知识库gate-f锁定",
+        "15-32-m0知识库gate-g路径",
+        "15-35-m0知识库gate-g问答契约",
+        "15-40-m0知识库milvus隔离",
+        "16-22-m0知识库gate-g契约",
+        "16-22-m0知识库gate-g页面清理",
+        "16-57-m0知识库gate-g锁定",
+        "17-02-m0知识库模块锁定",
+        "17-03-m0多agent-gate-a",
+        "17-08-m0多agent-gate-a锁定",
+        "17-09-m0多agent-gate-b",
+        "17-10-m0多agent-gate-b锁定",
+        "17-10-m0多agent-gate-c",
+        "17-13-m0多agent-gate-c锁定",
+        "17-13-m0多agent-gate-d",
+        "17-14-m0多agent-gate-d锁定",
+        "17-14-m0多agent-gate-e",
+        "17-15-m0多agent-gate-e锁定",
+        "17-15-m0多agent-gate-f",
+        "17-16-m0多agent-gate-f锁定",
+        "17-16-m0多agent-gate-g",
+        "17-17-m0多agent-gate-g锁定",
+        "17-17-m0多agent-gate-h",
+        "17-18-m0多agent模块锁定",
+        "17-18-m0结构化-gate-a",
+        "17-20-m0结构化-gate-a锁定",
+        "17-20-m0结构化-gate-b",
+        "17-21-m0结构化-gate-b锁定",
+        "17-21-m0结构化-gate-c",
+        "17-22-m0结构化-gate-c锁定",
+        "17-22-m0结构化-gate-d",
+        "17-25-m0结构化-gate-d锁定",
+        "17-25-m0结构化-gate-e",
+        "17-25-m0结构化-gate-e锁定",
+        "17-25-m0结构化-gate-f",
+        "17-27-m0结构化-gate-f锁定",
+        "17-27-m0结构化-gate-g",
+        "17-28-m0结构化-gate-g锁定",
+        "17-28-m0结构化-gate-h",
+        "m0文件对象缺失待确认"
+      ]
+    },
+    {
+      "path": "02-logs/details/2026-12-01/16-35-m0需求澄清.md",
+      "type": "log-detail",
+      "title": "16-35-m0需求澄清",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-01",
+        "time": "16:35",
+        "module": "M0-1-模型配置与聊天闭环",
+        "intent": "启动 M0 开发并锁定需求",
+        "result": "pending",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 16:35 · M0-1 · 模型配置与聊天闭环 ## 诉求 - 按 AgentScope Java 2.0.5 进入 M0 开发。 - 不通过 Basic Memory 访问项目记忆。 ## 过程与动作 - 读取当前后端骨架和 AgentScope 2.0.5 本地 API 证据。 - 按需求说明书门禁开始逐门确认模型配置与聊天闭环。 - 已确认个人配置字段、密钥处理、Provider 和连接测试规则。 ## 结果 - pending：Gate C-H 尚未完成，尚未编写功能代码。 ## 相关 - 模块: [[M0-1-模型配置与聊天闭环]] - 提示词: [[m0开发]]",
+      "mtime": "2026-12-01T16:40:48",
+      "links": [
+        "M0-1-模型配置与聊天闭环",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "02-logs/details/2026-12-01/16-40-m0协议矩阵.md",
+      "type": "log-detail",
+      "title": "16-40-m0协议矩阵",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-01",
+        "time": "16:40",
+        "module": "M0-1-模型配置与聊天闭环",
+        "intent": "锁定 Provider 与 API 类型矩阵",
+        "result": "pending",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 16:40 · M0-1 · Provider 与 API 类型矩阵 ## 诉求 - 明确 M0 页面配置的供应商与 API 类型，避免编造 AgentScope 2.0.5 不支持的组合。 ## 过程与动作 - 核对 2.0.5 Provider：DashScope、OpenAI Chat Completions、Anthropic Messages。 - 将 OpenAI Responses API 延后，不纳入 M0。 - 固定连接测试消息；测试成功立即保存，字段变化后必须重新测试。 ## 结果 - pending：仍需确认超时、并发、网络访问和 Gate G 契约。 ## 相关 - 模块: [[M0-1-模型配置与聊天闭环]] - 提示词: [[m0开发]]",
+      "mtime": "2026-12-01T17:13:03",
+      "links": [
+        "M0-1-模型配置与聊天闭环",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "02-logs/details/2026-12-01/16-50-m0网络边界.md",
+      "type": "log-detail",
+      "title": "16-50-m0网络边界",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-01",
+        "time": "16:50",
+        "module": "M0-1-模型配置与聊天闭环",
+        "intent": "锁定自定义地址网络边界",
+        "result": "pending",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 16:50 · M0-1 · 自定义地址网络边界 ## 诉求 - 自定义模型服务地址必须支持 HTTP。 ## 过程与动作 - 约定 HTTP/HTTPS 均可配置。 - 用户选择由独立出口代理负责任意目标的网络隔离，应用自身不维护地址白名单。 ## 结果 - pending：仍需确认超时、取消、限流和失败处理。 ## 相关 - 模块: [[M0-1-模型配置与聊天闭环]] - 提示词: [[m0开发]]",
+      "mtime": "2026-12-01T17:20:51",
+      "links": [
+        "M0-1-模型配置与聊天闭环",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "02-logs/details/2026-12-01/17-00-m0存储契约.md",
+      "type": "log-detail",
+      "title": "17-00-m0存储契约",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-01",
+        "time": "17:00",
+        "module": "M0-1-模型配置与聊天闭环",
+        "intent": "确认模型配置契约",
+        "result": "pending",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 17:00 · M0-1 · 模型配置契约 ## 诉求 - 锁定模型连接管理的 API、数据隔离和 PostgreSQL 持久化契约。 ## 过程与动作 - 用户确认新建/编辑测试后保存、复测、设默认、删除等 API 操作草案。 - 用户确认 PERSONAL 按租户及用户隔离，ADMIN_ONLY 仅同租户 ADMIN 可见和使用。 - 用户确认使用 woa 库的 starscope_workbench schema、Flyway 和模型配置字段。 - 加密密钥通过 MODEL_CREDENTIAL_ENCRYPTION_KEY 环境变量注入。 ## 结果 - pending：继续锁定字段级 API/错误权限契约和模型配置模块 Gate H。 ## 相关 - 模块: [[M0-1-模型配置与聊天闭环]] - 提示词: [[m0开发]]",
+      "mtime": "2026-12-01T17:30:26",
+      "links": [
+        "M0-1-模型配置与聊天闭环",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "02-logs/details/2026-12-01/17-15-m0配置api规则.md",
+      "type": "log-detail",
+      "title": "17-15-m0配置api规则",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-01",
+        "time": "17:15",
+        "module": "M0-1-模型配置与聊天闭环",
+        "intent": "锁定配置 API 错误与默认项规则",
+        "result": "pending",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 17:15 · M0-1 · 配置 API 错误与默认项规则 ## 诉求 - 锁定模型配置 API 错误响应、权限和默认项行为。 ## 过程与动作 - 用户确认统一 code/message/data/traceId 响应及 400/401/403/404/422/500 处理。 - 用户确认 PERSONAL 默认项每租户用户唯一，事务串行化，最后成功切换生效；ADMIN_ONLY 不设默认。 - 用户确认列表不展示 name/default 标记，但 API 返回字段供编辑抽屉和聊天选择器使用。 ## 结果 - pending：等待模型配置模块 Gate H 锁定，随后澄清聊天/会话模块。 ## 相关 - 模块: [[M0-1-模型配置与聊天闭环]] - 提示词: [[m0开发]]",
+      "mtime": "2026-12-01T17:34:31",
+      "links": [
+        "M0-1-模型配置与聊天闭环",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "02-logs/details/2026-12-01/17-30-m0聊天规则.md",
+      "type": "log-detail",
+      "title": "17-30-m0聊天规则",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-01",
+        "time": "17:30",
+        "module": "M0-1-模型配置与聊天闭环",
+        "intent": "澄清聊天与会话规则",
+        "result": "pending",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 17:30 · M0 · 聊天与会话规则 ## 诉求 - 将 M0 范围扩展到聊天、文件上传、知识库、多 Agent、结构化输出和报告生成，按模块逐一澄清。 ## 过程与动作 - 用户确认聊天主路径和会话新建/列表/打开/重命名/删除。 - 确认会话、消息字段，逐轮切换模型，最多 3 个队列项、FIFO、重启标记中止。 - 确认左侧会话侧栏、消息分页、Markdown 白名单、失败重试和输入交互。 - M0-1 模型配置模块已确认锁定；当前继续完成 M0-2 聊天模块需求门禁。 ## 结果 - pending：M0-2 Gate E 规则基本明确，仍需逐门完成 Gate F-H 与实现规格。 ## 相关 - 模块: [[M0-1-模型配置与聊天闭环]] - 提示词: [[m0开发]]",
+      "mtime": "2026-12-01T18:03:20",
+      "links": [
+        "M0-1-模型配置与聊天闭环",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "02-logs/details/2026-12-01/18-47-m0当前门禁状态.md",
+      "type": "log-detail",
+      "title": "18-47-m0当前门禁状态",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-01",
+        "time": "18:47",
+        "module": "M0-2-聊天与会话",
+        "intent": "记录 M0-2 当前 Gate E 阻塞项",
+        "result": "pending",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 18:47 · M0-2 · 当前门禁状态 ## 诉求 - 用户要求按 AgentScope Java 2.0.5 开发 M0，并调用 dev-process-capture。 ## 过程与动作 - 用户确认 M0-1 模型连接配置模块 Gate H 锁定。 - 开始 M0-2 聊天与会话需求收集，已锁定 Gate A-D 和大部分 Gate E。 - 核对 AgentScope 2.0.5：AG-UI starter 的线程会话管理为进程内映射；逐轮切换模型需按配置选择独立 Agent，业务层持久化会话和队列。 ## 结果 - pending：等待确认空白消息校验和新会话默认模型预选，然后继续本模块 Gate E-H。 ## 相关 - 模块: [[M0-2-聊天与会话]] - 提示词: [[m0开发]] - 决策: [[D-001-dynamic-model-routing]]",
+      "mtime": "2026-12-01T18:49:45",
+      "links": [
+        "D-001-dynamic-model-routing",
+        "M0-2-聊天与会话",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "02-logs/details/2026-12-02/08-51-m0聊天gate-e锁定.md",
+      "type": "log-detail",
+      "title": "08-51-m0聊天gate-e锁定",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "08:51",
+        "module": "M0-2-聊天与会话",
+        "intent": "锁定聊天模块 Gate E",
+        "result": "pending",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 08:51 · M0-2 · 聊天模块 Gate E ## 诉求 - 确认空白消息处理和新会话默认模型选择规则。 ## 过程与动作 - 用户确认纯空白消息拒绝提交，并提示“消息不能为空”。 - 用户确认有个人默认模型时新会话自动预选。 ## 结果 - Gate E 锁定；进入 M0-2 Gate F 异常与边界澄清。 ## 相关 - 模块: [[M0-2-聊天与会话]] - 提示词: [[m0开发]]",
+      "mtime": "2026-12-02T08:52:39",
+      "links": [
+        "M0-2-聊天与会话",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "02-logs/details/2026-12-02/08-56-m0聊天gate-f锁定.md",
+      "type": "log-detail",
+      "title": "08-56-m0聊天gate-f锁定",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "08:56",
+        "module": "M0-2-聊天与会话",
+        "intent": "锁定聊天模块 Gate F",
+        "result": "pending",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 08:56 · M0-2 · 聊天模块 Gate F ## 诉求 - 锁定聊天流的浏览器断开和 PostgreSQL 运行中断连边界。 ## 过程与动作 - 用户确认浏览器意外断开等同用户点停止，取消当前模型调用、保存部分内容并标 ABORTED，继续队列。 - 用户确认 PostgreSQL 运行中断连时取消模型调用并返回服务不可用；恢复后当前轮 FAILED，保留已写入部分，未开始队列 ABORTED 需手动重发。 ## 结果 - Gate F 锁定，进入 Gate G 实现契约草案。 ## 相关 - 模块: [[M0-2-聊天与会话]] - 提示词: [[m0开发]]",
+      "mtime": "2026-12-02T08:55:00",
+      "links": [
+        "M0-2-聊天与会话",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "02-logs/details/2026-12-02/09-02-m0聊天gate-g契约.md",
+      "type": "log-detail",
+      "title": "09-02-m0聊天gate-g契约",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "09:02",
+        "module": "M0-2-聊天与会话",
+        "intent": "确认 Gate G API 和消息表草案",
+        "result": "pending",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 09:02 · M0-2 · 聊天模块 Gate G ## 诉求 - 明确聊天模块 REST API、AG-UI 流和消息表契约。 ## 过程与动作 - 用户确认会话 CRUD、历史读取和队列取消接口草案。 - 用户确认发送流沿用 AgentScope `POST /agui/run`，`threadId` 等于服务端会话 ID。 - 用户确认消息表字段和队列状态在 PostgreSQL 持久化。 ## 结果 - pending：继续锁定会话表、请求字段、响应、权限与错误契约。 ## 相关 - 模块: [[M0-2-聊天与会话]] - 提示词: [[m0开发]]",
+      "mtime": "2026-12-02T08:57:50",
+      "links": [
+        "M0-2-聊天与会话",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "02-logs/details/2026-12-02/09-11-m0聊天gate-g访问契约.md",
+      "type": "log-detail",
+      "title": "09-11-m0聊天gate-g访问契约",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "09:11",
+        "module": "M0-2-聊天与会话",
+        "intent": "锁定聊天 REST 字段与访问控制",
+        "result": "pending",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 09:11 · M0-2 · 聊天 REST 字段与访问控制 ## 诉求 - 确认创建会话、会话列表的请求/响应及隔离规则。 ## 过程与动作 - 用户确认创建会话可指定模型，否则采用个人默认模型；无默认时缺模型返回 422。 - 用户确认会话列表字段、PATCH 重命名响应及已确认的游标分页。 - 用户确认所有数据访问按 RuntimeContext tenant/user 过滤，越权统一 404，不信任客户端归属字段。 ## 结果 - pending：继续确认删除、取消、错误响应和 AG-UI 消息保存契约。 ## 相关 - 模块: [[M0-2-聊天与会话]] - 提示词: [[m0开发]]",
+      "mtime": "2026-12-02T09:12:14",
+      "links": [
+        "M0-2-聊天与会话",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "02-logs/details/2026-12-02/09-14-m0聊天gate-g错误契约.md",
+      "type": "log-detail",
+      "title": "09-14-m0聊天gate-g错误契约",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "09:14",
+        "module": "M0-2-聊天与会话",
+        "intent": "锁定聊天错误与 AG-UI 历史规则",
+        "result": "pending",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 09:14 · M0-2 · 聊天错误与 AG-UI 历史规则 ## 诉求 - 锁定聊天 REST 错误、队列取消和 AG-UI 输入历史的权威来源。 ## 过程与动作 - 用户确认统一错误格式和 400/401/404/409/422/503 状态语义。 - 用户确认会话物理删除返回 204，QUEUED 消息取消转 ABORTED，运行消息通过聊天区停止。 - 用户确认仅新用户消息写入业务消息表，不允许客户端历史覆盖服务端历史。 ## 结果 - pending：继续确定 PostgreSQL 约束、并发锁和前端组件规格。 ## 相关 - 模块: [[M0-2-聊天与会话]] - 提示词: [[m0开发]]",
+      "mtime": "2026-12-02T09:15:20",
+      "links": [
+        "M0-2-聊天与会话",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "02-logs/details/2026-12-02/09-18-m0聊天gate-g存储ui契约.md",
+      "type": "log-detail",
+      "title": "09-18-m0聊天gate-g存储ui契约",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "09:18",
+        "module": "M0-2-聊天与会话",
+        "intent": "锁定聊天数据库、分页和 UI 契约",
+        "result": "pending",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 09:18 · M0-2 · 聊天数据库与 UI 契约 ## 诉求 - 完成聊天模块 Gate G 的存储、分页和组件规格。 ## 过程与动作 - 用户确认 UUID、外键行为、消息序号唯一约束及数据库锁实现提案。 - 用户确认历史/会话分页响应和删除/取消 HTTP 返回值。 - 用户确认 Vue 3 UI 组件名和职责。 ## 结果 - Gate G 锁定；等待 Gate H 最终模块确认。 ## 相关 - 模块: [[M0-2-聊天与会话]] - 提示词: [[m0开发]]",
+      "mtime": "2026-12-02T09:18:09",
+      "links": [
+        "M0-2-聊天与会话",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "02-logs/details/2026-12-02/09-20-m0聊天模块锁定.md",
+      "type": "log-detail",
+      "title": "09-20-m0聊天模块锁定",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "09:20",
+        "module": "M0-2-聊天与会话",
+        "intent": "完成聊天与会话需求锁定",
+        "result": "completed",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 09:20 · M0-2 · 聊天模块锁定 ## 诉求 - 确认 M0-2 聊天与会话模块的完整范围和规则。 ## 过程与动作 - 用户确认 Gate H 摘要，模块规格锁定。 ## 结果 - completed：M0-2 规格锁定，等待 M0 总需求说明书确认后实现。 ## 相关 - 模块: [[M0-2-聊天与会话]] - 提示词: [[m0开发]]",
+      "mtime": "2026-12-02T09:21:54",
+      "links": [
+        "M0-2-聊天与会话",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "02-logs/details/2026-12-02/09-21-m0文件上传gate-a.md",
+      "type": "log-detail",
+      "title": "09-21-m0文件上传gate-a",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "09:21",
+        "module": "M0-3-文件上传",
+        "intent": "开始澄清文件上传用途和范围",
+        "result": "pending",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 09:21 · M0-3 · 文件上传 Gate A ## 诉求 - 按用户扩大的 M0 范围开始澄清文件上传模块。 ## 过程与动作 - 等待明确文件用途、用户痛点和本模块边界。 ## 结果 - pending：Gate A 未锁定。 ## 相关 - 模块: [[M0-3-文件上传]] - 提示词: [[m0开发]]",
+      "mtime": "2026-12-02T09:21:54",
+      "links": [
+        "M0-3-文件上传",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "02-logs/details/2026-12-02/09-25-m0上传定位.md",
+      "type": "log-detail",
+      "title": "09-25-m0上传定位",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "09:25",
+        "module": "M0-3-文件上传",
+        "intent": "锁定统一上传入口定位",
+        "result": "pending",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 09:25 · M0-3 · 统一上传入口定位 ## 诉求 - 明确 M0 文件上传覆盖用途、归属和模块边界。 ## 过程与动作 - 用户确认统一上传入口供聊天、知识库和任务材料使用。 - 用户确认支持个人私有和租户共享两种范围。 - 用户确认上传模块只接收、校验、存储和提供清单；解析/向量化和任务处理属于下游模块。 ## 结果 - pending：仍需明确解决的现状痛点并完成 Gate A 复述确认。 ## 相关 - 模块: [[M0-3-文件上传]] - 提示词: [[m0开发]]",
+      "mtime": "2026-12-02T09:26:58",
+      "links": [
+        "M0-3-文件上传",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "02-logs/details/2026-12-02/09-29-m0上传痛点.md",
+      "type": "log-detail",
+      "title": "09-29-m0上传痛点",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "09:29",
+        "module": "M0-3-文件上传",
+        "intent": "明确文件复用痛点并复述 Gate A",
+        "result": "pending",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 09:29 · M0-3 · 文件上传痛点 ## 诉求 - 明确统一文件上传入口解决的具体问题。 ## 过程与动作 - 用户确认同一文件在聊天、知识库和任务中需要反复上传，难以复用。 - 已复述上传模块目标、价值和边界，等待用户锁定。 ## 结果 - pending：Gate A 等待口头确认。 ## 相关 - 模块: [[M0-3-文件上传]] - 提示词: [[m0开发]]",
+      "mtime": "2026-12-02T09:30:05",
+      "links": [
+        "M0-3-文件上传",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "02-logs/details/2026-12-02/09-33-m0上传gate-a锁定.md",
+      "type": "log-detail",
+      "title": "09-33-m0上传gate-a锁定",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "09:33",
+        "module": "M0-3-文件上传",
+        "intent": "锁定文件上传模块定位",
+        "result": "completed",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 09:33 · M0-3 · 文件上传 Gate A ## 诉求 - 锁定统一文件上传入口的范围和价值。 ## 过程与动作 - 用户确认模块定位复述：统一上传，支持聊天、知识库、任务引用；解决同一文件反复上传和复用困难；本层负责接收、校验、存储、清单。 ## 结果 - completed：Gate A 锁定，进入 Gate B 文件对象字段。 ## 相关 - 模块: [[M0-3-文件上传]] - 提示词: [[m0开发]]",
+      "mtime": "2026-12-02T09:33:51",
+      "links": [
+        "M0-3-文件上传",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "02-logs/details/2026-12-02/09-35-m0文件对象字段.md",
+      "type": "log-detail",
+      "title": "09-35-m0文件对象字段",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "09:35",
+        "module": "M0-3-文件上传",
+        "intent": "确认文件对象字段与关系",
+        "result": "pending",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 09:35 · M0-3 · 文件对象字段 ## 诉求 - 明确统一上传文件对象的字段、状态及与聊天/知识库/任务的关系。 ## 过程与动作 - 用户确认 UUID、租户/上传者、可见范围、原始文件名、MIME、大小、哈希、内部对象键、状态与时间字段。 - 用户确认 UPLOADING/AVAILABLE/FAILED 状态并保留失败记录。 - 用户确认各业务通过 file_id 引用同一文件对象，不复制二进制内容。 ## 结果 - pending：继续锁定字段来源和失败记录详情。 ## 相关 - 模块: [[M0-3-文件上传]] - 提示词: [[m0开发]]",
+      "mtime": "2026-12-02T09:36:10",
+      "links": [
+        "M0-3-文件上传",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "02-logs/details/2026-12-02/09-38-m0文件字段来源.md",
+      "type": "log-detail",
+      "title": "09-38-m0文件字段来源",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "09:38",
+        "module": "M0-3-文件上传",
+        "intent": "锁定文件元数据来源与失败详情",
+        "result": "completed",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 09:38 · M0-3 · 文件字段来源 ## 诉求 - 确认上传对象字段的来源和失败记录字段。 ## 过程与动作 - 用户确认客户端只给文件内容、原始名称和可见范围；其他标识归属和文件元数据由服务端生成或检测。 - 用户确认失败记录保存可选 error_code 和脱敏 error_message。 ## 结果 - completed：Gate B 锁定，进入 Gate C 状态流转。 ## 相关 - 模块: [[M0-3-文件上传]] - 提示词: [[m0开发]]",
+      "mtime": "2026-12-02T09:41:23",
+      "links": [
+        "M0-3-文件上传",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "02-logs/details/2026-12-02/09-59-m0文件gate-d入口.md",
+      "type": "log-detail",
+      "title": "09-59-m0文件gate-d入口",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "09:59",
+        "module": "M0-3-文件上传",
+        "intent": "确认文件库入口和上传交互",
+        "result": "pending",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 09:59 · M0-3 · 文件库入口 ## 诉求 - 确认统一文件库、业务文件选择器和上传交互。 ## 过程与动作 - 用户确认主导航提供文件库；聊天、知识库和任务共用文件选择器，可从选择器上传新文件。 - 用户确认列表显示文件名、范围、状态、大小、上传者和上传时间。 - 用户确认点击或拖拽上传，逐文件展示进度/结果，上传中可取消。 ## 结果 - pending：需继续锁定选择器多选、文件操作和空/错状态。 ## 相关 - 模块: [[M0-3-文件上传]] - 提示词: [[m0开发]]",
+      "mtime": "2026-12-02T10:03:55",
+      "links": [
+        "M0-3-文件上传",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "02-logs/details/2026-12-02/10-57-m0文件上传gate-e边界.md",
+      "type": "log-detail",
+      "title": "10-57-m0文件上传gate-e边界",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "10:57",
+        "module": "M0-3-文件上传",
+        "intent": "锁定上传格式、限额和引用访问",
+        "result": "pending",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 10:57 · M0-3 · 文件上传 Gate E ## 诉求 - 明确支持格式、数量/体积限制、重复文件、访问鉴权和上传失败规则。 ## 过程与动作 - 用户确认办公文档/图片格式白名单，单文件 50 MB、单批 10 个/200 MB，M0 不设累计配额。 - 确认同内容/同名允许重复；校验失败逐文件拒绝；下游以 file_id 引用并二次校验；下载使用短时签名 URL。 - 确认客户端断连、MinIO/PostgreSQL 不一致、5 分钟超时及后台对账处理规则。 ## 结果 - pending：病毒扫描与对象删除失败语义尚待用户确认。 ## 相关 - 模块: [[M0-3-文件上传]] - 提示词: [[m0开发]]",
+      "mtime": "2026-12-02T10:58:17",
+      "links": [
+        "M0-3-文件上传",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "02-logs/details/2026-12-02/11-04-m0文件上传gate-e锁定.md",
+      "type": "log-detail",
+      "title": "11-04-m0文件上传gate-e锁定",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "11:04",
+        "module": "M0-3-文件上传",
+        "intent": "完成文件上传 Gate E",
+        "result": "completed",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 11:04 · M0-3 · 文件上传 Gate E ## 诉求 - 确认上传内容安全校验和 MinIO 删除失败策略。 ## 过程与动作 - 用户确认 M0 不接杀毒引擎，仅执行扩展名/MIME/签名/结构校验并拒绝可执行、加密和损坏文件。 - 用户确认文件先软删除并立即隐藏，后台异步删除 MinIO 对象，失败持续重试。 ## 结果 - completed：Gate E 锁定，进入 Gate F 故障与恢复边界。 ## 相关 - 模块: [[M0-3-文件上传]] - 提示词: [[m0开发]]",
+      "mtime": "2026-12-02T11:08:11",
+      "links": [
+        "M0-3-文件上传",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "02-logs/details/2026-12-02/11-24-m0文件上传gate-f待确认.md",
+      "type": "log-detail",
+      "title": "11-24-m0文件上传gate-f待确认",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "11:24",
+        "module": "M0-3-文件上传",
+        "intent": "记录文件上传 Gate F 待确认边界",
+        "result": "pending",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 11:24 · M0-3 · Gate F 待确认 ## 诉求 - 确认服务重启、MinIO 故障和删除清理任务失败后的恢复规则。 ## 过程与动作 - Gate E 已锁定：不接杀毒；用文件结构校验；删除先软隐藏，再后台清理 MinIO。 - 发出三项 Gate F 选择，等待用户确认。 ## 结果 - pending：服务重启时遗留上传记录、MinIO 不可用时新上传、持续清理失败的告警/重试策略未锁定。 ## 相关 - 模块: [[M0-3-文件上传]] - 提示词: [[m0开发]]",
+      "mtime": "2026-12-02T11:26:19",
+      "links": [
+        "M0-3-文件上传",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "02-logs/details/2026-12-02/13-50-m0文件gate-f恢复策略.md",
+      "type": "log-detail",
+      "title": "13-50-m0文件gate-f恢复策略",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "13:50",
+        "module": "M0-3-文件上传",
+        "intent": "锁定上传恢复策略",
+        "result": "pending",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 13:50 · M0-3 · 上传恢复策略 ## 诉求 - 锁定遗留上传、MinIO/PostgreSQL 故障、后台删除重试和下载故障处理。 ## 过程与动作 - 用户确认重启后遗留 UPLOADING 对账删除对象并标 FAILED。 - 用户确认 MinIO 故障新上传 503 并标失败；PostgreSQL 不可用不开始对象写入；对象先写入但 DB 更新失败时由对账清理。 - 用户确认每 5 分钟扫描超过 5 分钟的上传中记录。 - 用户确认软删除对象指数退避重试，最长 1 小时，持续重试并告警；管理端清理列表显示失败时长和错误摘要。 - 用户确认 MinIO 临时不可用时下载/预览返回 503、文件状态不变。 ## 结果 - pending：还需确认 MinIO 在线但对象缺失/损坏的处理方式。 ## 相关 - 模块: [[M0-3-文件上传]] - 提示词: [[m0开发]]",
+      "mtime": "2026-12-02T13:51:58",
+      "links": [
+        "M0-3-文件上传",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "02-logs/details/2026-12-02/14-15-m0文件gate-f锁定.md",
+      "type": "log-detail",
+      "title": "14-15-m0文件gate-f锁定",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "14:15",
+        "module": "M0-3-文件上传",
+        "intent": "完成文件上传 Gate F 故障恢复锁定",
+        "result": "completed",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 14:15 · M0-3 · Gate F 锁定 ## 诉求 - 确认文件对象缺失或损坏的恢复规则。 ## 过程与动作 - 用户确认 MinIO 在线但对象缺失/损坏时标记 FAILED、保留元数据供审计、从选择器移除并要求重新上传。 - 完成服务重启遗留上传、MinIO/PostgreSQL 不可用、对账周期、删除清理退避和下载失败处理规则。 ## 结果 - completed：Gate F 锁定，进入 Gate G 实现契约。 ## 相关 - 模块: [[M0-3-文件上传]] - 提示词: [[m0开发]]",
+      "mtime": "2026-12-02T14:17:05",
+      "links": [
+        "M0-3-文件上传",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "02-logs/details/2026-12-02/14-36-m0文件gate-g表错误.md",
+      "type": "log-detail",
+      "title": "14-36-m0文件gate-g表错误",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "14:36",
+        "module": "M0-3-文件上传",
+        "intent": "确认文件存储和错误契约",
+        "result": "pending",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 14:36 · M0-3 · Gate G 数据与错误契约 ## 诉求 - 锁定文件元数据、引用与清理任务表，以及 API 错误语义。 ## 过程与动作 - 用户确认三张 Flyway 表及字段和唯一关系。 - 用户确认统一 code/message/data/traceId 格式及 HTTP 状态语义。 ## 结果 - pending：还需确认下载/预览链接响应和文件库 UI 组件。 ## 相关 - 模块: [[M0-3-文件上传]] - 提示词: [[m0开发]]",
+      "mtime": "2026-12-02T14:37:48",
+      "links": [
+        "M0-3-文件上传",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "02-logs/details/2026-12-02/14-40-m0文件gate-g完成.md",
+      "type": "log-detail",
+      "title": "14-40-m0文件gate-g完成",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "14:40",
+        "module": "M0-3-文件上传",
+        "intent": "完成 Gate G 文件存储/API/UI 契约",
+        "result": "pending",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 14:40 · M0-3 · Gate G 契约 ## 诉求 - 锁定文件下载/预览、Vue 组件和后台清理列表规格。 ## 过程与动作 - 用户确认短时链接返回 url/expiresAt，有效期五分钟。 - 用户确认文件库、上传、选择、预览、引用信息和管理员清理列表组件职责。 - 用户选择管理员清理列表只读查看，清理持续由后台自动重试。 ## 结果 - pending：Gate G 已锁定，等待 Gate H 模块确认。 ## 相关 - 模块: [[M0-3-文件上传]] - 提示词: [[m0开发]]",
+      "mtime": "2026-12-02T14:40:17",
+      "links": [
+        "M0-3-文件上传",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "02-logs/details/2026-12-02/14-42-m0文件模块锁定.md",
+      "type": "log-detail",
+      "title": "14-42-m0文件模块锁定",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "14:42",
+        "module": "M0-3-文件上传",
+        "intent": "用户确认锁定文件上传模块",
+        "result": "completed",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 14:42 · M0-3 · 文件上传锁定 ## 诉求 - 最终确认文件上传模块范围和规则。 ## 过程与动作 - 用户确认 Gate H 摘要，可以锁定。 ## 结果 - completed：M0-3 Gate A-H 锁定，待完整 M0 需求说明书确认后实现。 ## 相关 - 模块: [[M0-3-文件上传]] - 提示词: [[m0开发]]",
+      "mtime": "2026-12-02T14:44:22",
+      "links": [
+        "M0-3-文件上传",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "02-logs/details/2026-12-02/14-42-m0知识库gate-a.md",
+      "type": "log-detail",
+      "title": "14-42-m0知识库gate-a",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "14:42",
+        "module": "M0-4-知识库问答",
+        "intent": "澄清知识库问答定位",
+        "result": "pending",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 14:42 · M0-4 · 知识库问答 Gate A ## 诉求 - 开始澄清 M0-4 知识库问答的定位、痛点和边界。 ## 过程与动作 - 等待确认用户、知识来源、解决的查找问题及本模块范围。 ## 结果 - pending：Gate A 未锁定。 ## 相关 - 模块: [[M0-4-知识库问答]] - 提示词: [[m0开发]]",
+      "mtime": "2026-12-02T14:44:22",
+      "links": [
+        "M0-4-知识库问答",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "02-logs/details/2026-12-02/14-47-m0知识库gate-a复述.md",
+      "type": "log-detail",
+      "title": "14-47-m0知识库gate-a复述",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "14:47",
+        "module": "M0-4-知识库问答",
+        "intent": "明确知识库问答定位与处理边界",
+        "result": "pending",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 14:47 · M0-4 · 知识库问答 Gate A ## 诉求 - 锁定知识库问答的用户、痛点和模块边界。 ## 过程与动作 - 面向内部员工，以自然语言查询内部文档并返回带来源依据的回答。 - 主要痛点为员工在分散文件中手工查找、难以快速确认答案和出处。 - 个人/租户权限沿用文件范围；本模块负责文件选取、解析/分段、向量索引、检索和引用回答。 - 文件上传、任务编排和报告导出归其他模块。 ## 结果 - pending：等待用户确认 Gate A 定位复述。 ## 相关 - 模块: [[M0-4-知识库问答]] - 提示词: [[m0开发]]",
+      "mtime": "2026-12-02T14:48:44",
+      "links": [
+        "M0-4-知识库问答",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "02-logs/details/2026-12-02/14-48-m0知识库gate-a锁定.md",
+      "type": "log-detail",
+      "title": "14-48-m0知识库gate-a锁定",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "14:48",
+        "module": "M0-4-知识库问答",
+        "intent": "锁定知识库问答定位",
+        "result": "completed",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 14:48 · M0-4 · 知识库问答 Gate A 锁定 ## 诉求 - 确认知识库问答的目标用户、痛点和边界。 ## 过程与动作 - 用户确认面向内部员工用自然语言查询已上传内部文档并获取带来源依据的回答。 - 用户确认主要痛点是分散文件需要人工查找，难以快速确认答案和出处。 - 用户确认个人/租户权限沿用文件可见范围；知识库负责解析、分段、向量化建索引、检索和带引用回答；上传、任务编排、报告为独立模块。 ## 结果 - completed：Gate A 锁定，进入 Gate B。 ## 相关 - 模块: [[M0-4-知识库问答]] - 提示词: [[m0开发]]",
+      "mtime": "2026-12-02T14:52:21",
+      "links": [
+        "M0-4-知识库问答",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "02-logs/details/2026-12-02/14-55-m0知识库gate-b对象.md",
+      "type": "log-detail",
+      "title": "14-55-m0知识库gate-b对象",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "14:55",
+        "module": "M0-4-知识库问答",
+        "intent": "锁定知识库数据字段与检索隔离",
+        "result": "pending",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 14:55 · M0-4 · 知识库 Gate B 对象 ## 诉求 - 确认知识库、文件关联和分块来源对象及检索隔离。 ## 过程与动作 - 用户确认知识库字段与多对多 AVAILABLE 文件关联。 - 用户确认索引状态和错误字段。 - 用户确认 PDF 页码及其他格式段落/偏移来源映射。 - 用户确认 Milvus 向量库、PostgreSQL 元数据/映射，并按个人/租户范围隔离索引空间；不使用已弃用 Knowledge API 作业务接口。 ## 结果 - pending：仍需确认知识库字段、状态操作和权限状态流转细节。 ## 相关 - 模块: [[M0-4-知识库问答]] - 提示词: [[m0开发]]",
+      "mtime": "2026-12-02T15:03:53",
+      "links": [
+        "M0-4-知识库问答",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "02-logs/details/2026-12-02/15-00-m0知识库生命周期.md",
+      "type": "log-detail",
+      "title": "15-00-m0知识库生命周期",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "15:00",
+        "module": "M0-4-知识库问答",
+        "intent": "锁定知识库生命周期规则",
+        "result": "pending",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 15:00 · M0-4 · 知识库生命周期 ## 诉求 - 确认知识库创建、删除和配置变化的影响。 ## 过程与动作 - 用户确认创建 name/description/visibilityScope，个人默认，租户库管理员创建，允许空库。 - 用户确认删除知识库及关联/向量索引，保留文件对象和其他库引用；运行问答中禁止删除。 - 用户确认名称/描述不触发重建，解析/分块/embedding 参数变更时相关索引回 PENDING。 ## 结果 - pending：继续确认索引状态流转和文件变化行为。 ## 相关 - 模块: [[M0-4-知识库问答]] - 提示词: [[m0开发]]",
+      "mtime": "2026-12-02T15:10:30",
+      "links": [
+        "M0-4-知识库问答",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "02-logs/details/2026-12-02/15-05-m0知识库gate-b状态.md",
+      "type": "log-detail",
+      "title": "15-05-m0知识库gate-b状态",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "15:05",
+        "module": "M0-4-知识库问答",
+        "intent": "确认文档索引状态与文件联动",
+        "result": "pending",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 15:05 · M0-4 · 索引状态流转 ## 诉求 - 明确文档关联/索引状态和源文件变化行为。 ## 过程与动作 - 用户确认 AVAILABLE 文件加入知识库后 PENDING→PROCESSING→READY/FAILED，失败可手动重试。 - 移出知识库时停止索引任务、删该知识库向量并解除关联。 - 同一文件多库引用的向量相互隔离；移除一个知识库不影响其他库。 - 源文件软删除后，相关库索引标 FAILED、停止检索并保留引用元数据直到业务解除。 ## 结果 - pending：等待 Gate B 对象字段和生命周期摘要锁定。 ## 相关 - 模块: [[M0-4-知识库问答]] - 提示词: [[m0开发]]",
+      "mtime": "2026-12-02T15:13:23",
+      "links": [
+        "M0-4-知识库问答",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "02-logs/details/2026-12-02/15-14-m0知识库gate-c规则.md",
+      "type": "log-detail",
+      "title": "15-14-m0知识库gate-c规则",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "15:14",
+        "module": "M0-4-知识库问答",
+        "intent": "锁定知识库权限与状态流转",
+        "result": "pending",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 15:14 · M0-4 · 知识库 Gate C ## 诉求 - 明确知识库权限、文档范围、问答运行期间的变更与索引状态规则。 ## 过程与动作 - 用户确认个人库 owner 管理，租户库 ADMIN 管理、同租户员工可查询。 - TENANT 库只收 TENANT 文件；PERSONAL 库收 owner 私有文件和本租户共享文件。 - 确认问答使用启动时索引快照，文件移除/权限变化仅影响后续请求；问答中禁止删除知识库。 - 确认索引失败逐文件重试；重复添加幂等；新 file_id 表示新文件版本。 ## 结果 - pending：继续明确索引任务自动重试、处理中移除和入库错误响应。 ## 相关 - 模块: [[M0-4-知识库问答]] - 提示词: [[m0开发]]",
+      "mtime": "2026-12-02T15:22:31",
+      "links": [
+        "M0-4-知识库问答",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "02-logs/details/2026-12-02/15-20-m0知识库gate-c锁定.md",
+      "type": "log-detail",
+      "title": "15-20-m0知识库gate-c锁定",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "15:20",
+        "module": "M0-4-知识库问答",
+        "intent": "完成知识库 Gate C",
+        "result": "completed",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 15:20 · M0-4 · 知识库 Gate C ## 诉求 - 锁定知识库/文件关联及索引状态的业务流转。 ## 过程与动作 - 用户确认库只有 ACTIVE/DELETED；未就绪文件不阻止 READY 文件问答。 - 当前问答固定启动时索引快照；增删文件和配置变更影响后续请求，运行中禁止删除库。 - 用户确认索引失败手动重试、移除处理中项时取消并清理向量、添加后立即返回 PENDING。 - 用户确认个人库 owner 与租户库 ADMIN 管理；TENANT 库只收共享文件，PERSONAL 库可收个人或本租户文件。 ## 结果 - completed：Gate C 锁定，进入 Gate D 界面交互。 ## 相关 - 模块: [[M0-4-知识库问答]] - 提示词: [[m0开发]]",
+      "mtime": "2026-12-02T15:25:11",
+      "links": [
+        "M0-4-知识库问答",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "02-logs/details/2026-12-02/15-22-m0知识库gate-d锁定.md",
+      "type": "log-detail",
+      "title": "15-22-m0知识库gate-d锁定",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "15:22",
+        "module": "M0-4-知识库问答",
+        "intent": "锁定知识库页面和多轮问答交互",
+        "result": "completed",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 15:22 · M0-4 · 知识库 Gate D ## 诉求 - 明确知识库管理和问答页面交互。 ## 过程与动作 - 用户确认知识库列表→详情→独立问答页结构、权限和列表字段。 - 用户确认详情页添加/移除/重试文件索引操作及状态展示。 - 用户确认单库多轮问答历史持久化、来源引用点击定位和输入/停止交互。 - 用户确认无 READY/部分未就绪、回答失败和无依据等状态表现。 ## 结果 - Gate D 已锁定，进入 Gate E 检索与回答业务规则。 ## 相关 - 模块: [[M0-4-知识库问答]] - 提示词: [[m0开发]]",
+      "mtime": "2026-12-02T15:33:12",
+      "links": [
+        "M0-4-知识库问答",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "02-logs/details/2026-12-02/15-25-m0知识库gate-e锁定.md",
+      "type": "log-detail",
+      "title": "15-25-m0知识库gate-e锁定",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "15:25",
+        "module": "M0-4-知识库问答",
+        "intent": "锁定知识库检索回答规则",
+        "result": "completed",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 15:25 · M0-4 · 知识库 Gate E ## 诉求 - 明确检索快照、引用、无证据回答和模型行为。 ## 过程与动作 - 每个问题用开始时可见 READY 文档和配置快照；每个新问题重新检索并携带同库历史。 - 回答事实结论必须引用本次召回 source_id；剔除非法引用，无有效引用时答未找到依据。 - ADMIN 配置相关度阈值、召回数量和 embedding；回答用员工当前模型。 - 输入仅非空纯文本、检索范围由服务端决定；停止/断开、队列和并发沿用 M0-2 聊天规则。 ## 结果 - completed：Gate E 锁定，进入 Gate F 异常与恢复。 ## 相关 - 模块: [[M0-4-知识库问答]] - 提示词: [[m0开发]]",
+      "mtime": "2026-12-02T15:40:31",
+      "links": [
+        "M0-4-知识库问答",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "02-logs/details/2026-12-02/15-30-m0知识库gate-f锁定.md",
+      "type": "log-detail",
+      "title": "15-30-m0知识库gate-f锁定",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "15:30",
+        "module": "M0-4-知识库问答",
+        "intent": "完成 Gate F 知识库故障恢复",
+        "result": "completed",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 15:30 · M0-4 · 知识库 Gate F ## 诉求 - 确认 Milvus、Embedding、索引 worker、PostgreSQL 和服务重启故障规则。 ## 过程与动作 - Milvus 检索暂不可用：本问题 FAILED/503，不自动重试，用户重试创建新轮。 - Embedding 故障：文档索引 FAILED，owner/ADMIN 手动重试。 - Worker 重启：PROCESSING 超 5 分钟标 FAILED 并清理部分向量；清理失败指数退避并告警。 - READY 但向量缺失/损坏：标 FAILED，排除检索并手动重建。 - PostgreSQL 故障和知识库服务重启沿用 M0-2 失败/中止状态规则。 ## 结果 - completed：Gate F 锁定，进入 Gate G 接口和数据契约。 ## 相关 - 模块: [[M0-4-知识库问答]] - 提示词: [[m0开发]]",
+      "mtime": "2026-12-02T15:47:47",
+      "links": [
+        "M0-4-知识库问答",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "02-logs/details/2026-12-02/15-40-m0知识库milvus隔离.md",
+      "type": "log-detail",
+      "title": "15-40-m0知识库milvus隔离",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "15:40",
+        "module": "M0-4-知识库问答",
+        "intent": "锁定 Milvus collection 隔离粒度",
+        "result": "pending",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 15:40 · M0-4 · Milvus 隔离 ## 诉求 - 确保 Milvus 查询只访问当前问答对应的知识库。 ## 过程与动作 - AgentScope 2.0.5 默认 MilvusStore 查询不支持传入 tenant/knowledge-base filter。 - 用户确认每个知识库使用独立 collection；collection 标识由服务端数据库映射，客户端只提交 knowledgeBaseId。 ## 结果 - pending：Gate G 继续锁定表字段和 collection 创建/删除生命周期。 ## 相关 - 模块: [[M0-4-知识库问答]] - 提示词: [[m0开发]]",
+      "mtime": "2026-12-02T16:10:54",
+      "links": [
+        "M0-4-知识库问答",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "02-logs/details/2026-12-02/16-57-m0知识库gate-g锁定.md",
+      "type": "log-detail",
+      "title": "16-57-m0知识库gate-g锁定",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "16:57",
+        "module": "M0-4-知识库问答",
+        "intent": "复述 Gate G 契约并请求最终锁定",
+        "result": "pending",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 16:57 · M0-4 · 知识库 Gate G 最终确认 ## 诉求 - 继续 M0-4 知识库问答澄清，确认 Gate G 最终契约后进入 Gate H 模块锁定。 ## 过程与动作 - 复述 Gate G 已确认内容：知识库 CRUD/文档 API、问答会话 REST 与 AG-UI 流路径、身份仅取 RuntimeContext。 - 复述数据契约：knowledge_base 主表加 Gate G 六表（knowledge_base_file、knowledge_chunk_source、tenant_retrieval_config、qa_session、qa_message、milvus_collection_cleanup），Flyway 建于 starscope_workbench。 - 复述 collection 生命周期：建库同步建 collection（失败 503 不落库）；删除先 DB 后 Milvus，失败入清理队列，指数退避最长 1 小时并告警，管理员只读列表。 - 复述问答规则：每问固定 READY 文档与配置快照；ADMIN 配置 top_k/",
+      "mtime": "2026-12-02T16:58:13",
+      "links": []
+    },
+    {
+      "path": "02-logs/details/2026-12-02/17-02-m0知识库模块锁定.md",
+      "type": "log-detail",
+      "title": "17-02-m0知识库模块锁定",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "17:02",
+        "module": "M0-4-知识库问答",
+        "intent": "用户确认锁定知识库问答模块",
+        "result": "completed",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 17:02 · M0-4 · 知识库模块锁定 ## 诉求 - 确认 Gate G 最终契约并锁定 M0-4。 ## 过程与动作 - 用户确认 Gate G 最终契约及 Gate H。 - Gate A-H 全部锁定，M0-4 状态转 spec-locked。 - 转入 M0-5 多 Agent 任务编排 Gate A。 ## 结果 - completed：M0-4 知识库问答锁定；下一步 M0-5 Gate A。 ## 相关 - 模块: [[M0-4-知识库问答]] - 提示词: [[m0开发]]",
+      "mtime": "2026-12-02T17:02:51",
+      "links": [
+        "M0-4-知识库问答",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "02-logs/details/2026-12-02/17-03-m0多agent-gate-a.md",
+      "type": "log-detail",
+      "title": "17-03-m0多agent-gate-a",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "17:03",
+        "module": "M0-5-多Agent任务编排",
+        "intent": "开始 Gate A 定位澄清",
+        "result": "pending",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 17:03 · M0-5 · 多 Agent 任务编排 Gate A ## 诉求 - 澄清多 Agent 任务编排的用户、场景、主路径和模块边界。 ## 过程与动作 - 提出定位草案：内部员工用自然语言创建复杂任务，编排器生成计划并调度内置 Agent 串/并行执行，过程可见、结果可追溯。 - 边界草案：编排负责拆解/调度/状态/事件；文件、知识库、结构化输出、报告生成分别由 M0-3/M0-4/M0-6/M0-7 负责。 - 待确认：主路径范围、计划人工确认与失败处置、任务后台持久化与并发限制。 ## 结果 - pending：等待用户确认 Gate A 定位与范围。",
+      "mtime": "2026-12-02T17:03:43",
+      "links": []
+    },
+    {
+      "path": "02-logs/details/2026-12-02/17-08-m0多agent-gate-a锁定.md",
+      "type": "log-detail",
+      "title": "17-08-m0多agent-gate-a锁定",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "17:08",
+        "module": "M0-5-多Agent任务编排",
+        "intent": "锁定任务编排 Gate A 定位",
+        "result": "completed",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 17:08 · M0-5 · 多 Agent 任务编排 Gate A 锁定 ## 诉求 - 确认任务编排的用户、场景、主路径和模块边界。 ## 过程与动作 - 用户认可主路径：自然语言任务 → 计划 → 多 Agent 执行 → 汇总；M0 同时集成外部 A2A Agent。 - 计划生成后必须由员工确认再执行。 - 任务独立于聊天会话、后台执行；每用户最多 3 个运行任务，沿用 M0-2 上限。 - 边界保持：文件、知识库、结构化输出、报告分别由 M0-3/M0-4/M0-6/M0-7 负责。 ## 结果 - completed：Gate A 锁定；进入 Gate B 数据对象与状态机。 ## 相关 - 模块: [[M0-5-多Agent任务编排]] - 提示词: [[m0开发]]",
+      "mtime": "2026-12-02T17:08:42",
+      "links": [
+        "M0-5-多Agent任务编排",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "02-logs/details/2026-12-02/17-09-m0多agent-gate-b.md",
+      "type": "log-detail",
+      "title": "17-09-m0多agent-gate-b",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "17:09",
+        "module": "M0-5-多Agent任务编排",
+        "intent": "澄清任务/计划/步骤/Agent 注册对象与状态机",
+        "result": "pending",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 17:09 · M0-5 · Gate B 数据对象与状态机 ## 诉求 - 确认任务编排的数据对象、关系、状态机与并发规则。 ## 过程与动作 - 提出对象草案：workbench_task、task_plan、task_step（DAG）、builtin_agent、a2a_agent、task_event；文件经 M0-3 引用登记，知识库按 knowledgeBaseId 引用。 - 提出状态机：PLANNING → WAITING_CONFIRMATION → QUEUED → RUNNING → COMPLETED/FAILED/CANCELLED；步骤 PENDING → RUNNING → COMPLETED/FAILED/CANCELLED。 - 待确认：计划确认/拒绝规则、失败处置（重试/跳过）、Agent 与模型归属、计划结构限制、任务可见性。 ## 结果 - pending：等待用户确认 Gate B。",
+      "mtime": "2026-12-02T17:09:02",
+      "links": []
+    },
+    {
+      "path": "02-logs/details/2026-12-02/17-10-m0多agent-gate-b锁定.md",
+      "type": "log-detail",
+      "title": "17-10-m0多agent-gate-b锁定",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "17:10",
+        "module": "M0-5-多Agent任务编排",
+        "intent": "锁定任务编排 Gate B 数据对象与状态机",
+        "result": "completed",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 17:10 · M0-5 · Gate B 锁定 ## 诉求 - 确认任务/计划/步骤/Agent 注册/事件对象及状态机。 ## 过程与动作 - 确认对象：workbench_task、task_plan、task_step（DAG）、builtin_agent、a2a_agent、task_event；文件经 M0-3 TASK 引用、知识库按 knowledgeBaseId 引用。 - 确认状态机：任务 PLANNING→WAITING_CONFIRMATION→QUEUED→RUNNING→COMPLETED/FAILED/CANCELLED；步骤 PENDING→RUNNING→COMPLETED/FAILED/CANCELLED。 - 确认计划仅可确认/拒绝不可编辑，拒绝即取消；仅 FAILED 步骤可手动重试并从该点继续，不支持跳过。 - 确认内置 Agent 由 ADMIN 维护，任务级模型配置用于规划与全部内置 Agent；A2A Agent 由 ADMIN 注册，员工仅选用。 - 确认 DAG 串/并行，无循环/条件分支/人工审批；任务仅创建者可见，ADMIN ",
+      "mtime": "2026-12-02T17:10:51",
+      "links": [
+        "M0-5-多Agent任务编排",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "02-logs/details/2026-12-02/17-10-m0多agent-gate-c.md",
+      "type": "log-detail",
+      "title": "17-10-m0多agent-gate-c",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "17:10",
+        "module": "M0-5-多Agent任务编排",
+        "intent": "澄清任务生命周期与权限流转",
+        "result": "pending",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 17:10 · M0-5 · Gate C 生命周期与权限流转 ## 诉求 - 确认任务删除、队列上限、运行中配置变更、A2A 生命周期与重试规则。 ## 过程与动作 - 提出规则草案：仅创建者操作任务，ADMIN 只读；删除物理清理并解除文件引用，运行中须先取消。 - 队列 3 RUNNING + FIFO，未完成任务上限 10；计划确认时快照 Agent 配置，文件/知识库/模型每步前重新校验。 - A2A Agent 禁用后不启动新步骤、被未完成任务引用时禁止删除；仅 FAILED 步骤可手动重试，无自动重试。 ## 结果 - pending：等待用户确认 Gate C。",
+      "mtime": "2026-12-02T17:10:52",
+      "links": []
+    },
+    {
+      "path": "02-logs/details/2026-12-02/17-13-m0多agent-gate-c锁定.md",
+      "type": "log-detail",
+      "title": "17-13-m0多agent-gate-c锁定",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "17:13",
+        "module": "M0-5-多Agent任务编排",
+        "intent": "锁定任务生命周期与权限流转",
+        "result": "completed",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 17:13 · M0-5 · Gate C 锁定 ## 诉求 - 确认任务删除、队列上限、运行中变更、A2A 生命周期与重试规则。 ## 过程与动作 - 确认任务操作仅创建者，ADMIN 只读监控。 - 确认 RUNNING/WAITING_CONFIRMATION 先取消再删除；物理清理任务/计划/步骤/事件并解除文件引用。 - 确认 3 RUNNING + QUEUED FIFO；未完成任务上限 10，超限 422。 - 确认计划确认时快照内置 Agent 配置；文件/知识库/模型每步前重新校验；A2A 禁用不启动新步骤、被引用时禁止删除。 - 确认仅 FAILED 步骤可手动重试并从该点继续，无自动重试；终态任务不可重试。 ## 结果 - completed：Gate C 锁定；进入 Gate D 界面与交互。 ## 相关 - 模块: [[M0-5-多Agent任务编排]] - 提示词: [[m0开发]]",
+      "mtime": "2026-12-02T17:13:43",
+      "links": [
+        "M0-5-多Agent任务编排",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "02-logs/details/2026-12-02/17-13-m0多agent-gate-d.md",
+      "type": "log-detail",
+      "title": "17-13-m0多agent-gate-d",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "17:13",
+        "module": "M0-5-多Agent任务编排",
+        "intent": "澄清任务编排界面与交互",
+        "result": "pending",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 17:13 · M0-5 · Gate D 界面与交互 ## 诉求 - 确认任务列表、创建、计划确认、详情运行、Agent 管理与管理员监控页面及交互。 ## 过程与动作 - 提出页面草案：TaskListPage、TaskCreateDialog、TaskDetailPage、AgentRegistryAdminPage、TaskMonitorAdminPage。 - 提出交互草案：计划生成/确认/拒绝、实时进度与断线回放、失败重试、取消/删除、重命名、未完成任务上限提示。 - 待确认：页面结构、计划确认交互、详情操作、断线回放方式、创建限制与组件复用。 ## 结果 - pending：等待用户确认 Gate D。",
+      "mtime": "2026-12-02T17:13:44",
+      "links": []
+    },
+    {
+      "path": "02-logs/details/2026-12-02/17-14-m0多agent-gate-d锁定.md",
+      "type": "log-detail",
+      "title": "17-14-m0多agent-gate-d锁定",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "17:14",
+        "module": "M0-5-多Agent任务编排",
+        "intent": "锁定任务编排界面与交互",
+        "result": "completed",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 17:14 · M0-5 · Gate D 锁定 ## 诉求 - 确认任务列表、创建、计划确认、详情运行、Agent 管理与管理员监控页面及交互。 ## 过程与动作 - 确认 5 个页面：TaskListPage、TaskCreateDialog、TaskDetailPage、AgentRegistryAdminPage、TaskMonitorAdminPage。 - 确认计划生成后进入待确认，确认入队；拒绝二次确认并取消；计划不可编辑。 - 确认详情实时事件流、断线回放、失败重试、取消/删除、标题重命名（默认 goal 前 30 字，1-100）。 - 确认未完成任务达 10 个禁用创建；复用 M0-3/M0-4 选择器；A2A 仅显示已启用。 - 确认 ADMIN 维护内置与 A2A Agent，凭据只写不读；监控页只读。 ## 结果 - completed：Gate D 锁定；进入 Gate E 执行规则与 A2A 安全边界。 ## 相关 - 模块: [[M0-5-多Agent任务编排]] - 提示词: [[m0开发]]",
+      "mtime": "2026-12-02T17:14:45",
+      "links": [
+        "M0-5-多Agent任务编排",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "02-logs/details/2026-12-02/17-14-m0多agent-gate-e.md",
+      "type": "log-detail",
+      "title": "17-14-m0多agent-gate-e",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "17:14",
+        "module": "M0-5-多Agent任务编排",
+        "intent": "澄清执行规则与 A2A 安全边界",
+        "result": "pending",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 17:14 · M0-5 · Gate E 执行规则与安全边界 ## 诉求 - 确认计划约束、超时、结果汇总、A2A 出网安全与步骤上下文规则。 ## 过程与动作 - 提出：单任务 ≤20 步、最大并行 4；计划生成 60s、单步 5min、A2A 调用 60s 超时。 - 提出：计划须含最终汇总步骤，结果取该步输出；单步输出超限截断并标记。 - 提出：A2A endpoint 仅 HTTPS + ADMIN 域名白名单，禁私网/回环；A2A 步骤只收指令与依赖输出，不直接访问文件/知识库。 - 提出：步骤间仅通过依赖输出传递文本，不共享会话状态；重试复用输入快照并重校验权限。 ## 结果 - pending：等待用户确认 Gate E。",
+      "mtime": "2026-12-02T17:14:45",
+      "links": []
+    },
+    {
+      "path": "02-logs/details/2026-12-02/17-15-m0多agent-gate-e锁定.md",
+      "type": "log-detail",
+      "title": "17-15-m0多agent-gate-e锁定",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "17:15",
+        "module": "M0-5-多Agent任务编排",
+        "intent": "锁定执行规则与 A2A 安全边界",
+        "result": "completed",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 17:15 · M0-5 · Gate E 锁定 ## 诉求 - 确认计划约束、超时、结果汇总、A2A 出网安全与步骤上下文规则。 ## 过程与动作 - 确认 ≤20 步、并行 ≤4；计划生成 60s、单步 5min、A2A 60s 超时；生成失败不支持重生成。 - 确认计划须含最终汇总步骤，结果取该步输出；单步输出 100k 字符截断标记。 - 确认内置步骤可访问任务绑定文件/知识库，A2A 步骤仅收指令与依赖输出。 - 确认 A2A 仅 HTTPS + 域名白名单、禁私网/回环、不转发用户身份、返回内容不可信。 - 确认 task_event 单调序号持久化回放；取消对 A2A best-effort，已产出保留。 ## 结果 - completed：Gate E 锁定；进入 Gate F 故障与恢复。 ## 相关 - 模块: [[M0-5-多Agent任务编排]] - 提示词: [[m0开发]]",
+      "mtime": "2026-12-02T17:15:44",
+      "links": [
+        "M0-5-多Agent任务编排",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "02-logs/details/2026-12-02/17-15-m0多agent-gate-f.md",
+      "type": "log-detail",
+      "title": "17-15-m0多agent-gate-f",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "17:15",
+        "module": "M0-5-多Agent任务编排",
+        "intent": "澄清任务编排故障与恢复规则",
+        "result": "pending",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 17:15 · M0-5 · Gate F 故障与恢复 ## 诉求 - 确认服务重启、PostgreSQL、依赖服务、A2A 故障与事件回放的恢复规则。 ## 过程与动作 - 提出：重启对账将 RUNNING 步骤/任务标 FAILED、下游 CANCELLED，QUEUED 保留；不自动恢复。 - 提出：DB 故障返回 503，当前步骤 FAILED 保留已产出；模型/Milvus/MinIO 故障步骤 FAILED 手动重试。 - 提出：A2A 超时/协议错误步骤 FAILED，重试可能重复执行，M0 不承诺 exactly-once。 - 提出：断线不中断任务，重连按已持久化 sequence 回放，DB 状态为权威。 ## 结果 - pending：等待用户确认 Gate F。",
+      "mtime": "2026-12-02T17:15:45",
+      "links": []
+    },
+    {
+      "path": "02-logs/details/2026-12-02/17-16-m0多agent-gate-f锁定.md",
+      "type": "log-detail",
+      "title": "17-16-m0多agent-gate-f锁定",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "17:16",
+        "module": "M0-5-多Agent任务编排",
+        "intent": "锁定任务编排故障与恢复规则",
+        "result": "completed",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 17:16 · M0-5 · Gate F 锁定 ## 诉求 - 确认服务重启、PostgreSQL、依赖服务、A2A 故障与事件回放的恢复规则。 ## 过程与动作 - 确认重启对账：RUNNING 步骤/任务 FAILED、下游 CANCELLED、已产出保留；QUEUED 继续；不自动恢复。 - 确认 DB 故障写操作 503，恢复后对账中断期间 RUNNING 步骤标 FAILED，QUEUED 继续。 - 确认模型/Milvus/MinIO 故障时相关步骤 FAILED，任务 FAILED；并行步骤允许完成；手动重试。 - 确认 A2A 故障步骤 FAILED，重试可能重复执行，无 exactly-once；执行前 Agent 禁用则直接 FAILED。 - 确认断线不影响任务，DB 为权威，按已持久化事件回放，不补造丢失事件。 ## 结果 - completed：Gate F 锁定；进入 Gate G API 与数据表契约。 ## 相关 - 模块: [[M0-5-多Agent任务编排]] - 提示词: [[m0开发]]",
+      "mtime": "2026-12-02T17:16:52",
+      "links": [
+        "M0-5-多Agent任务编排",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "02-logs/details/2026-12-02/17-16-m0多agent-gate-g.md",
+      "type": "log-detail",
+      "title": "17-16-m0多agent-gate-g",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "17:16",
+        "module": "M0-5-多Agent任务编排",
+        "intent": "澄清任务编排 REST/SSE 与数据表契约",
+        "result": "pending",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 17:16 · M0-5 · Gate G API 与数据表契约 ## 诉求 - 确认任务 REST、实时事件、管理 API、数据表与错误契约。 ## 过程与动作 - 提出任务 REST：创建 202（异步生成计划）、列表/详情/改名/删除、confirm/reject/cancel、步骤重试。 - 提出 SSE `/api/v1/tasks/{taskId}/events/stream`（id=sequence，Last-Event-ID 重连）与 `events?afterSequence` 回放，不走聊天 AG-UI。 - 提出六表：workbench_task、task_plan、task_step、builtin_agent、a2a_agent、task_event；文件走 M0-3 引用表。 - 提出管理 API：builtin-agents、a2a-agents、tasks 只读监控；错误码 400/401/403/404/409/422/503。 ## 结果 - pending：等待用户确认 Gate G。",
+      "mtime": "2026-12-02T17:16:53",
+      "links": []
+    },
+    {
+      "path": "02-logs/details/2026-12-02/17-17-m0多agent-gate-g锁定.md",
+      "type": "log-detail",
+      "title": "17-17-m0多agent-gate-g锁定",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "17:17",
+        "module": "M0-5-多Agent任务编排",
+        "intent": "锁定任务编排 API 与数据表契约",
+        "result": "completed",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 17:17 · M0-5 · Gate G 锁定 ## 诉求 - 确认任务 REST、事件、管理 API、数据表与错误契约。 ## 过程与动作 - 确认任务 REST：202 异步创建、列表/详情/改名/删除、confirm/reject/cancel、步骤重试。 - 确认事件：SSE /events/stream（id=sequence，Last-Event-ID 重连）与 /events?afterSequence 回放，独立于聊天 AG-UI。 - 确认六表与 M0-3 文件引用；管理 API 与 A2A DELETE 409 保护。 - 确认统一错误码 400/401/403/404/409/422/503 与分页 20/50、事件 100/500。 ## 结果 - completed：Gate G 锁定；进入 Gate H 模块最终锁定。 ## 相关 - 模块: [[M0-5-多Agent任务编排]] - 提示词: [[m0开发]]",
+      "mtime": "2026-12-02T17:17:42",
+      "links": [
+        "M0-5-多Agent任务编排",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "02-logs/details/2026-12-02/17-17-m0多agent-gate-h.md",
+      "type": "log-detail",
+      "title": "17-17-m0多agent-gate-h",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "17:17",
+        "module": "M0-5-多Agent任务编排",
+        "intent": "请求锁定 M0-5 多 Agent 任务编排模块",
+        "result": "pending",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 17:17 · M0-5 · Gate H 模块锁定确认 ## 诉求 - 汇总 Gate A-G 并确认锁定整个模块。 ## 过程与动作 - 复述定位、对象/状态机、生命周期、界面、执行安全、故障恢复、API/数据表。 - 请求用户确认 Gate H。 ## 结果 - pending：等待用户确认锁定 M0-5。",
+      "mtime": "2026-12-02T17:17:42",
+      "links": []
+    },
+    {
+      "path": "02-logs/details/2026-12-02/17-18-m0多agent模块锁定.md",
+      "type": "log-detail",
+      "title": "17-18-m0多agent模块锁定",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "17:18",
+        "module": "M0-5-多Agent任务编排",
+        "intent": "用户确认锁定多 Agent 任务编排模块",
+        "result": "completed",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 17:18 · M0-5 · 模块锁定 ## 诉求 - 确认锁定 M0-5 多 Agent 任务编排。 ## 过程与动作 - 用户确认 Gate H；Gate A-H 全部锁定，模块状态转 spec-locked。 - 转入 M0-6 结构化结果输出 Gate A。 ## 结果 - completed：M0-5 锁定；下一步 M0-6 Gate A。 ## 相关 - 模块: [[M0-5-多Agent任务编排]] - 提示词: [[m0开发]]",
+      "mtime": "2026-12-02T17:19:15",
+      "links": [
+        "M0-5-多Agent任务编排",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "02-logs/details/2026-12-02/17-18-m0结构化-gate-a.md",
+      "type": "log-detail",
+      "title": "17-18-m0结构化-gate-a",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "17:18",
+        "module": "M0-6-结构化结果输出",
+        "intent": "开始 Gate A 定位澄清",
+        "result": "pending",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 17:18 · M0-6 · 结构化结果输出 Gate A ## 诉求 - 澄清结构化输出的用户、场景、主路径与模块边界。 ## 过程与动作 - 提出定位草案：员工在聊天/任务中选择 ADMIN 预定义模板，模型按模板生成结构化结果，校验后展示与存储，供复核和 M0-7 报告消费。 - 边界草案：M0-6 负责模板、生成约束、校验、渲染与存储；文件/知识库/编排由 M0-3/4/5 负责，报告排版导出由 M0-7 负责。 - 待确认：场景与主路径、模板来源、应用入口、与 M0-7 边界。 ## 结果 - pending：等待用户确认 Gate A。",
+      "mtime": "2026-12-02T17:19:16",
+      "links": []
+    },
+    {
+      "path": "02-logs/details/2026-12-02/17-20-m0结构化-gate-a锁定.md",
+      "type": "log-detail",
+      "title": "17-20-m0结构化-gate-a锁定",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "17:20",
+        "module": "M0-6-结构化结果输出",
+        "intent": "锁定结构化输出 Gate A 定位",
+        "result": "completed",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 17:20 · M0-6 · Gate A 锁定 ## 诉求 - 确认结构化输出的用户、场景、主路径与模块边界。 ## 过程与动作 - 认可主路径：聊天/任务中选择 ADMIN 预定义模板 → 模型生成 → 校验/修复 → 展示并保存 → 供 M0-7 报告消费。 - 确认模板仅 ADMIN 预定义，员工只选用；M0 不做自定义 Schema。 - 确认聊天与任务均支持，员工主动选择模板，不自动识别。 - 确认边界：M0-6 不做报告排版/导出，结构化结果作为 M0-7 输入。 ## 结果 - completed：Gate A 锁定；进入 Gate B 模板与结果数据对象。 ## 相关 - 模块: [[M0-6-结构化结果输出]] - 提示词: [[m0开发]]",
+      "mtime": "2026-12-02T17:20:53",
+      "links": [
+        "M0-6-结构化结果输出",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "02-logs/details/2026-12-02/17-20-m0结构化-gate-b.md",
+      "type": "log-detail",
+      "title": "17-20-m0结构化-gate-b",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "17:20",
+        "module": "M0-6-结构化结果输出",
+        "intent": "澄清模板与结构化结果数据对象",
+        "result": "pending",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 17:20 · M0-6 · Gate B 模板与结果数据对象 ## 诉求 - 确认 output_template 与 structured_result 对象、Schema 子集、版本与关联规则。 ## 过程与动作 - 提出模板：租户级、ADMIN 维护、名称唯一、版本递增；历史结果保存 schema 快照。 - 提出 Schema 子集：对象根 + 基础类型/required/enum/title/description，不支持 $ref/组合/条件校验。 - 提出结果：template_id/version/schema_snapshot/source_type/source_id/content JSONB/status/attempt_count。 - 提出生成修复：校验失败自动修复重试 1 次，仍失败 FAILED；用户可手动重新生成。 - 待确认：对象字段、Schema 子集、关联与保留规则。 ## 结果 - pending：等待用户确认 Gate B。",
+      "mtime": "2026-12-02T17:20:53",
+      "links": []
+    },
+    {
+      "path": "02-logs/details/2026-12-02/17-21-m0结构化-gate-b锁定.md",
+      "type": "log-detail",
+      "title": "17-21-m0结构化-gate-b锁定",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "17:21",
+        "module": "M0-6-结构化结果输出",
+        "intent": "锁定模板与结果数据对象",
+        "result": "completed",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 17:21 · M0-6 · Gate B 锁定 ## 诉求 - 确认模板、Schema 子集、结果对象、修复与级联规则。 ## 过程与动作 - 确认模板租户级、ADMIN 维护、版本递增、schema 快照、仅禁用。 - 确认 Schema 子集：object 根 + 基础类型/required/enum/title，不支持组合/引用。 - 确认结果对象与状态、attempt_count、同源同模板最新一条。 - 确认 JSON 校验、自动修复 1 次、失败脱敏、手动重新生成。 - 确认来源删除级联删除结果。 ## 结果 - completed：Gate B 锁定；进入 Gate C 生命周期与权限流转。 ## 相关 - 模块: [[M0-6-结构化结果输出]] - 提示词: [[m0开发]]",
+      "mtime": "2026-12-02T17:21:41",
+      "links": [
+        "M0-6-结构化结果输出",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "02-logs/details/2026-12-02/17-21-m0结构化-gate-c.md",
+      "type": "log-detail",
+      "title": "17-21-m0结构化-gate-c",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "17:21",
+        "module": "M0-6-结构化结果输出",
+        "intent": "澄清结构化输出生命周期与权限流转",
+        "result": "pending",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 17:21 · M0-6 · Gate C 生命周期与权限流转 ## 诉求 - 确认模板/结果权限、停用、重新生成并发与生命周期。 ## 过程与动作 - 提出：模板仅 ADMIN 管理；员工只查看启用模板。 - 提出：模板停用停止新生成，已有结果可读，重新生成被拒。 - 提出：结果跟随来源访问权，仅 owner 查看/重新生成；同一来源+模板仅一个 GENERATING。 - 提出：重新生成清空当前内容，成功替换、失败 FAILED；来源删除级联。 - 待确认：权限、停用、并发、重新生成与版本历史。 ## 结果 - pending：等待用户确认 Gate C。",
+      "mtime": "2026-12-02T17:21:42",
+      "links": []
+    },
+    {
+      "path": "02-logs/details/2026-12-02/17-22-m0结构化-gate-c锁定.md",
+      "type": "log-detail",
+      "title": "17-22-m0结构化-gate-c锁定",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "17:22",
+        "module": "M0-6-结构化结果输出",
+        "intent": "锁定结构化输出生命周期与权限流转",
+        "result": "completed",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 17:22 · M0-6 · Gate C 锁定 ## 诉求 - 确认模板/结果权限、停用、重新生成并发与生命周期。 ## 过程与动作 - 确认模板仅 ADMIN 管理，员工只读启用模板，名称租户内唯一。 - 确认模板停用停止新生成、旧结果可读、重生成 409、不物理删除。 - 确认结果跟随来源访问权，仅 owner 查看/重新生成，ADMIN 不读内容，越权 404。 - 确认单并发 GENERATING、重新生成清空内容、成功 READY、失败 FAILED 脱敏、无额外自动重试。 - 确认来源删除级联、版本不影响历史、仅保留最新一条。 ## 结果 - completed：Gate C 锁定；进入 Gate D 界面与交互。 ## 相关 - 模块: [[M0-6-结构化结果输出]] - 提示词: [[m0开发]]",
+      "mtime": "2026-12-02T17:22:33",
+      "links": [
+        "M0-6-结构化结果输出",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "02-logs/details/2026-12-02/17-22-m0结构化-gate-d.md",
+      "type": "log-detail",
+      "title": "17-22-m0结构化-gate-d",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "17:22",
+        "module": "M0-6-结构化结果输出",
+        "intent": "澄清结构化输出界面与交互",
+        "result": "pending",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 17:22 · M0-6 · Gate D 界面与交互 ## 诉求 - 确认模板管理、聊天/任务入口、结构化渲染与状态交互。 ## 过程与动作 - 提出模板管理页：列表 + 表单式字段编辑器（key/标签/类型/必填/枚举/顺序），自动生成 Schema，不做原始 JSON 编辑。 - 提出聊天输入区可选模板（逐条消息选择），完成后渲染卡片，可重新生成与查看原始 JSON。 - 提出任务创建可选模板，任务完成后详情页展示结果卡片与重新生成。 - 提出通用渲染：字段列表、数组表格、嵌套区块、枚举徽标，不做自定义布局/图表。 - 待确认：页面结构、入口选择方式、渲染能力与状态交互。 ## 结果 - pending：等待用户确认 Gate D。",
+      "mtime": "2026-12-02T17:22:33",
+      "links": []
+    },
+    {
+      "path": "02-logs/details/2026-12-02/17-25-m0结构化-gate-d锁定.md",
+      "type": "log-detail",
+      "title": "17-25-m0结构化-gate-d锁定",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "17:25",
+        "module": "M0-6-结构化结果输出",
+        "intent": "锁定结构化输出界面与交互",
+        "result": "completed",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 17:25 · M0-6 · Gate D 锁定 ## 诉求 - 确认模板管理、聊天/任务入口、渲染与状态交互。 ## 过程与动作 - 确认模板管理页与表单式字段编辑器（自动生成 Schema，不做原始 JSON 编辑）。 - 确认聊天逐条选择模板，卡片 + 原始 JSON 折叠，失败重试。 - 确认任务创建选模板，完成后详情展示与重新生成。 - 确认通用渲染（字段列表/数组表格/嵌套/枚举），不做自定义布局/图表/导出。 - 确认无模板隐藏入口、GENERATING 禁重生成、FAILED 重试、停用模板不可选。 ## 结果 - completed：Gate D 锁定；进入 Gate E 生成与校验规则。 ## 相关 - 模块: [[M0-6-结构化结果输出]] - 提示词: [[m0开发]]",
+      "mtime": "2026-12-02T17:25:18",
+      "links": [
+        "M0-6-结构化结果输出",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "02-logs/details/2026-12-02/17-25-m0结构化-gate-e.md",
+      "type": "log-detail",
+      "title": "17-25-m0结构化-gate-e",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "17:25",
+        "module": "M0-6-结构化结果输出",
+        "intent": "澄清结构化生成与校验规则",
+        "result": "pending",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 17:25 · M0-6 · Gate E 生成与校验规则 ## 诉求 - 确认生成方式、输入上下文、校验修复、限额与展示安全。 ## 过程与动作 - 提出：来源完成后独立格式化调用，不改变聊天回复/任务结果；失败不影响来源状态；重新生成只重跑格式化。 - 提出：输入=来源文本+任务目标/用户问题+Schema；使用来源模型；不访问文件/知识库。 - 提出：required/type/enum/array 校验；未定义字段报错；自动修复 1 次；仍失败 FAILED。 - 提出：模板 ≤50 字段、嵌套 ≤3 层、结果 ≤100k 字符、格式化 60s 超时。 - 提出：结构化内容纯文本渲染防 XSS；聊天历史仍以来源文本为准。 ## 结果 - pending：等待用户确认 Gate E。",
+      "mtime": "2026-12-02T17:25:19",
+      "links": []
+    },
+    {
+      "path": "02-logs/details/2026-12-02/17-25-m0结构化-gate-e锁定.md",
+      "type": "log-detail",
+      "title": "17-25-m0结构化-gate-e锁定",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "17:25",
+        "module": "M0-6-结构化结果输出",
+        "intent": "锁定结构化生成与校验规则",
+        "result": "completed",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 17:25 · M0-6 · Gate E 锁定 ## 诉求 - 确认生成方式、输入上下文、校验修复、限额与展示安全。 ## 过程与动作 - 确认独立格式化调用，来源状态不受影响，重生成只重跑格式化。 - 确认输入=来源文本+问题/目标+Schema，使用来源模型，不访问文件/知识库。 - 确认严格字段校验、自动修复 1 次、失败脱敏。 - 确认 ≤50 字段、嵌套 ≤3 层、结果 ≤100k、60s 超时。 - 确认纯文本渲染防 XSS，历史以来源文本为准。 ## 结果 - completed：Gate E 锁定；进入 Gate F 故障与恢复。 ## 相关 - 模块: [[M0-6-结构化结果输出]] - 提示词: [[m0开发]]",
+      "mtime": "2026-12-02T17:26:03",
+      "links": [
+        "M0-6-结构化结果输出",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "02-logs/details/2026-12-02/17-25-m0结构化-gate-f.md",
+      "type": "log-detail",
+      "title": "17-25-m0结构化-gate-f",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "17:25",
+        "module": "M0-6-结构化结果输出",
+        "intent": "澄清结构化输出故障与恢复",
+        "result": "pending",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 17:25 · M0-6 · Gate F 故障与恢复 ## 诉求 - 确认模型/超时/校验、DB、重启、运行中变更与模型配置失效的恢复规则。 ## 过程与动作 - 提出：模型/超时/校验失败 → 结果 FAILED 脱敏，来源不受影响，手动重生成。 - 提出：DB 故障 503，恢复后对账中断期间 GENERATING 标 FAILED。 - 提出：重启对账将所有 GENERATING 标 FAILED。 - 提出：模板停用/更新不影响进行中生成（快照）；来源删除取消生成并丢弃结果；模型配置删除后重生成 409。 - 提出：自动修复调用失败同样 FAILED，不再重试。 ## 结果 - pending：等待用户确认 Gate F。",
+      "mtime": "2026-12-02T17:26:04",
+      "links": []
+    },
+    {
+      "path": "02-logs/details/2026-12-02/17-27-m0结构化-gate-f锁定.md",
+      "type": "log-detail",
+      "title": "17-27-m0结构化-gate-f锁定",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "17:27",
+        "module": "M0-6-结构化结果输出",
+        "intent": "锁定结构化输出故障与恢复",
+        "result": "completed",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 17:27 · M0-6 · Gate F 锁定 ## 诉求 - 确认模型/超时/校验、DB、重启、运行中变更与模型配置失效的恢复规则。 ## 过程与动作 - 确认模型/超时/校验失败 → FAILED 脱敏，来源不受影响，手动重生成。 - 确认 DB 故障 503，恢复后对账 GENERATING→FAILED。 - 确认重启对账 GENERATING→FAILED，不自动恢复。 - 确认模板停用/更新不影响进行中生成（快照）；来源删除取消并丢弃结果；模型删除后重生成 409。 - 确认修复调用失败即 FAILED，不再重试；错误脱敏。 ## 结果 - completed：Gate F 锁定；进入 Gate G API 与数据表契约。 ## 相关 - 模块: [[M0-6-结构化结果输出]] - 提示词: [[m0开发]]",
+      "mtime": "2026-12-02T17:27:40",
+      "links": [
+        "M0-6-结构化结果输出",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "02-logs/details/2026-12-02/17-27-m0结构化-gate-g.md",
+      "type": "log-detail",
+      "title": "17-27-m0结构化-gate-g",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "17:27",
+        "module": "M0-6-结构化结果输出",
+        "intent": "澄清结构化输出 REST 与数据表契约",
+        "result": "pending",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 17:27 · M0-6 · Gate G API 与数据表契约 ## 诉求 - 确认模板/结果 REST、模板选择传递、数据表、错误码与实时性。 ## 过程与动作 - 提出模板 API：admin CRUD（无删除）+ 员工只读启用模板。 - 提出结果 API：GET /structured-results/{id}、POST /{id}/regenerate；聊天 forwardedProps.outputTemplateId、任务创建 outputTemplateId。 - 提出两表：workbench_output_template、workbench_structured_result（schema 快照/来源/状态/尝试数）。 - 提出错误码 400/401/403/404/409/422/503；M0 无结果 SSE，轮询获取。 ## 结果 - pending：等待用户确认 Gate G。",
+      "mtime": "2026-12-02T17:27:40",
+      "links": []
+    },
+    {
+      "path": "02-logs/details/2026-12-02/17-28-m0结构化-gate-g锁定.md",
+      "type": "log-detail",
+      "title": "17-28-m0结构化-gate-g锁定",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "17:28",
+        "module": "M0-6-结构化结果输出",
+        "intent": "锁定结构化输出 API 与数据表契约",
+        "result": "completed",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 17:28 · M0-6 · Gate G 锁定 ## 诉求 - 确认模板/结果 REST、模板传递、数据表、错误码与实时性。 ## 过程与动作 - 确认模板 API：admin CRUD（无删除）、员工只读启用模板、schema 校验与版本。 - 确认结果 API 与模板传递：聊天 forwardedProps、任务 body、自动生成与 regenerate。 - 确认两表结构与唯一约束。 - 确认错误码 409/422 语义与越权 404。 - 确认轮询获取、无 SSE、DB 权威。 ## 结果 - completed：Gate G 锁定；进入 Gate H 模块最终锁定。 ## 相关 - 模块: [[M0-6-结构化结果输出]] - 提示词: [[m0开发]]",
+      "mtime": "2026-12-02T17:28:41",
+      "links": [
+        "M0-6-结构化结果输出",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "02-logs/details/2026-12-02/17-28-m0结构化-gate-h.md",
+      "type": "log-detail",
+      "title": "17-28-m0结构化-gate-h",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "17:28",
+        "module": "M0-6-结构化结果输出",
+        "intent": "请求锁定 M0-6 结构化结果输出模块",
+        "result": "pending",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 17:28 · M0-6 · Gate H 模块锁定确认 ## 诉求 - 汇总 Gate A-G 并确认锁定整个模块。 ## 过程与动作 - 复述定位、对象、生命周期、界面、生成校验、故障恢复、API/数据表。 - 请求用户确认 Gate H。 ## 结果 - pending：等待用户确认锁定 M0-6。",
+      "mtime": "2026-12-02T17:28:41",
+      "links": []
+    },
+    {
+      "path": "03-prompts/m0开发.md",
+      "type": "prompt",
+      "title": "m0开发",
+      "fm": {
+        "type": "prompt",
+        "module": "M0-6-结构化结果输出",
+        "intent": "启动 M0 开发并按需求门禁澄清规格",
+        "scope": "cross",
+        "importance": "high",
+        "context": "mixed",
+        "constraints": "explicit",
+        "examples": "no",
+        "iterations": "57",
+        "outcome": "pending",
+        "date": "2026-12-01",
+        "source": "codex",
+        "prompt_preserved": "true",
+        "assessed": "false",
+        "tags": [
+          "prompt",
+          "m0"
+        ]
+      },
+      "snippet": "# M0 开发 ## 原始提示词 ```text [$dev-process-capture](C:\\Users\\Administrator\\\\.codex\\\\skills\\\\dev-process-capture\\\\SKILL.md) 现在进行M0开发 ``` ## 迭代提示词 - 2026-12-02 08:51：纯空白消息：**拒绝并提示不能为空** ；有个人默认模型时：新会话**自动预选** - 2026-12-02 08:56：确认 M0-2 的浏览器意外断开和 PostgreSQL 运行中断连处理方式。 - 2026-12-02：接受 M0-2 会话 REST API、AG-UI 消息流路径和消息表字段草案。 - 2026-12-02 09:11：确认聊天创建/列表响应字段及 tenant/user 服务端隔离规则。 - 2026-12-02 09:14：确认聊天错误码、取消队列响应和服务端历史权威规则。 - 2026-12-02 09:18：确认聊天数据库锁、API 分页响应和 Vue 组件职责。 - 2026-12-02 09:20：确认 M0-2 聊天与会话模块 Ga",
+      "mtime": "2026-12-02T17:28:45",
+      "links": [
+        "08-51-m0聊天gate-e锁定",
+        "08-56-m0聊天gate-f锁定",
+        "09-11-m0聊天gate-g访问契约",
+        "09-20-m0聊天模块锁定",
+        "09-21-m0文件上传gate-a",
+        "16-35-m0需求澄清",
+        "M0-4-知识库问答"
+      ]
+    },
+    {
+      "path": "05-decisions/D-001-dynamic-model-routing.md",
+      "type": "decision",
+      "title": "D-001-dynamic-model-routing",
+      "fm": {
+        "type": "decision",
+        "id": "D-001",
+        "date": "2026-12-01",
+        "module": "M0-1-模型配置与聊天闭环",
+        "status": "accepted",
+        "tags": [
+          "decision",
+          "m0",
+          "agentscope-2.0.5"
+        ]
+      },
+      "snippet": "# D-001 · 按模型配置构造独立 Agent，业务层持久化会话 ## 背景 M0 要求员工可以保存多套模型配置，并在同一会话中逐轮切换模型。AgentScope Java 2.0.5 的 `HarnessAgent.Builder.model(Model)` 在构造时固定模型；AG-UI starter 的 `ThreadSessionManager` 只在进程内维护 thread 到 Agent 的映射。 ## 决策 由工作台服务按 `model_connection_id` 构造或缓存独立的 `HarnessAgent`，共享同一个 PostgreSQL `AgentStateStore`；每轮调用通过 `RuntimeContext(userId, threadId)` 维持租户和会话隔离。会话、消息、FIFO 队列和模型配置全部由工作台业务表持久化，不能依赖 AG-UI starter 的内存会话管理器。 ## 备选 - 在 `onModelCall` 中直接替换 `ModelCallInput.model`：2.0.5 输入模型为 final，普通 middleware",
+      "mtime": "2026-12-01T18:25:37",
+      "links": [
+        "17-15-m0配置api规则",
+        "M0-1-模型配置与聊天闭环"
+      ]
+    },
+    {
+      "path": "05-decisions/D-002-milvus-per-knowledge-base.md",
+      "type": "decision",
+      "title": "D-002-milvus-per-knowledge-base",
+      "fm": {
+        "type": "decision",
+        "id": "D-002",
+        "date": "2026-12-02",
+        "module": "M0-4-知识库问答",
+        "status": "accepted",
+        "tags": [
+          "decision",
+          "m0",
+          "agentscope-2.0.5",
+          "milvus"
+        ]
+      },
+      "snippet": "# D-002 · 每知识库使用独立 Milvus collection ## 背景 M0 支持同一用户/租户内创建多个知识库；每次问答只能检索指定知识库，并必须隔离个人与租户可见范围。AgentScope Java 2.0.5 默认 MilvusStore 查询 API 不提供 tenant 或 knowledgeBase filter。 ## 决策 每个知识库映射到独立的 Milvus collection。collection 标识由服务端按 knowledge_base_id 创建和映射，客户端只提交 knowledgeBaseId。问答先按 RuntimeContext 校验用户对知识库的访问权限，再查询对应 collection。 ## 备选 - 按 tenant 建 collection 并在 collection 内区分多个知识库：默认 adapter 无强制知识库过滤参数，查询可能混入同租户其他知识库数据。 - 将 tenant/user metadata 放入 payload 后在应用召回后过滤：不能避免其他范围内容进入候选和占用召回配额，隔离和召回都不可靠。 - ",
+      "mtime": "2026-12-02T16:13:57",
+      "links": [
+        "15-40-m0知识库milvus隔离",
+        "M0-4-知识库问答"
+      ]
+    }
+  ]
+}

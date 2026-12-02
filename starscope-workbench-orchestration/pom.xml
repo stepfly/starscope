@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.starscope</groupId>
+        <artifactId>starscope-workbench</artifactId>
+        <version>1.0.0-SNAPSHOT</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+
+    <artifactId>starscope-workbench-orchestration</artifactId>
+    <name>starscope-workbench-orchestration</name>
+    <description>多 Agent 串并行编排与节点启停控制</description>
+
+    <!--
+      AgentScope 2.0 已移除 io.agentscope.core.pipeline.*（Pipeline / SequentialPipeline /
+      FanoutPipeline / MsgHub）。本模块的编排只能基于：
+        1) HarnessAgent 的 SubagentDeclaration + agent_spawn（LLM 自主编排）
+        2) 对 Agent#call(Msg, RuntimeContext) 直接用 Reactor 组合（确定性流程）
+      不再引入任何 Pipeline 相关依赖。
+    -->
+    <dependencies>
+        <dependency>
+            <groupId>com.starscope</groupId>
+            <artifactId>starscope-workbench-agent-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter</artifactId>
+        </dependency>
+    </dependencies>
+</project>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.starscope</groupId>
+        <artifactId>starscope-workbench</artifactId>
+        <version>1.0.0-SNAPSHOT</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+
+    <artifactId>starscope-workbench-service</artifactId>
+    <name>starscope-workbench-service</name>
+    <description>任务生命周期、会话持久化、知识库检索、报告导出</description>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.starscope</groupId>
+            <artifactId>starscope-workbench-orchestration</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.starscope</groupId>
+            <artifactId>starscope-workbench-integration</artifactId>
+        </dependency>
+
+        <!-- ORM -->
+        <dependency>
+            <groupId>com.baomidou</groupId>
+            <artifactId>mybatis-plus-spring-boot3-starter</artifactId>
+        </dependency>
+
+        <!-- 缓存 / 分布式锁 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-redis</artifactId>
+        </dependency>
+
+        <!-- 关系库驱动：版本由 Spring Boot BOM 仲裁 -->
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.mysql</groupId>
+            <artifactId>mysql-connector-j</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!--
+          TODO: [需人工确认] Milvus 与 MinIO 的 SDK 版本尚未锁定，暂不入 POM，避免引入未验证坐标。
+            - Milvus：AgentScope 2.0 无专用 Milvus 扩展，需基于 agentscope-extensions-rag-simple
+              自带向量库能力自行适配；且 Knowledge API 在 2.0 已 @Deprecated(forRemoval=true)。
+            - MinIO：待确认内部制品库是否已代理 io.minio:minio。
+          两者统一在「知识库 / 报告导出」步骤接入，并通过防腐层隔离。
+        -->
+    </dependencies>
+</project>

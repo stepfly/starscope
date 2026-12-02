@@ -1,0 +1,89 @@
+server:
+  port: ${SERVER_PORT:8080}
+  shutdown: graceful
+
+spring:
+  application:
+    name: starscope-workbench
+  lifecycle:
+    # 优雅停机：给正在流式输出的 Agent 会话留出收敛时间
+    timeout-per-shutdown-phase: 30s
+
+  # -------------------------------------------------------------------------
+  # 骨架期的基础设施开关。放在配置里而不是 @SpringBootApplication(exclude=...)，
+  # 这样切换环境只改配置、不改代码。
+  #
+  # DataSourceAutoConfiguration：
+  #   service 模块引入了 MyBatis-Plus，但当前没有数据库连接。
+  #   接入任务库 / 会话库时删除本项，并配置 spring.datasource.*。
+  #
+  # AgentscopeA2aAutoConfiguration：
+  #   A2A starter 装配 AgentScopeA2aServer 时强依赖 AgentRunner；
+  #   而 HarnessAgent 未继承 ReActAgent（2.0 实测），无法直接充当 A2A 端点。
+  #   A2A 端点将由 integration 层单独声明 ReActAgent 后启用，届时删除本项。
+  # -------------------------------------------------------------------------
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
+      - io.agentscope.spring.boot.a2a.AgentscopeA2aAutoConfiguration
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+logging:
+  level:
+    com.starscope.workbench: INFO
+    io.agentscope: INFO
+
+# ---------------------------------------------------------------------------
+# AG-UI：前端交互遵循 AG-UI 协议，由 starter 自动注册 SSE 端点。
+# default-agent-id 必须与 WorkbenchAgentConfiguration.AGENT_BEAN_NAME 一致。
+# ---------------------------------------------------------------------------
+agentscope:
+  agui:
+    path-prefix: /agui
+    default-agent-id: workbenchAssistant
+    run-timeout: 10m
+    emit-token-usage: true
+
+# ---------------------------------------------------------------------------
+# 工作台 Agent 配置。所有值均可被环境变量 / 配置中心覆盖。
+# ---------------------------------------------------------------------------
+starscope:
+  agent:
+    name: ${AGENT_NAME:workbench-assistant}
+    # 不配置 model 时不创建 Agent，应用以「无 Agent」模式启动。
+    # 启用示例：AGENT_MODEL=dashscope:qwen-plus 并引入 agentscope-extensions-model-dashscope
+    # model: ${AGENT_MODEL:dashscope:qwen-plus}
+    state-store: ${AGENT_STATE_STORE:memory}
+    workspace: ${AGENT_WORKSPACE:./workspace}
+    postgres:
+      schema: ${AGENT_PG_SCHEMA:public}
+      table: ${AGENT_PG_TABLE:agentscope_agent_state}
+      create-table-if-missing: ${AGENT_PG_CREATE_TABLE:true}
+
+  # -------------------------------------------------------------------------
+  # 身份解析：多租户隔离的唯一入口。
+  #
+  # identity-source=trusted-header 假设请求一定经过可信网关，网关已剥离客户端
+  # 伪造的身份头再注入。若直接暴露公网且没有网关，必须改成 JWT 自校验，
+  # 否则任何人都能伪造 X-User-Id。
+  #
+  # allow-anonymous 默认 false（fail-closed）：缺少身份直接 401，不静默降级。
+  # 本地无网关调试时设 SECURITY_IDENTITY_SOURCE=dev 并配置 SECURITY_DEV_USER_ID。
+  # -------------------------------------------------------------------------
+  security:
+    identity-source: ${SECURITY_IDENTITY_SOURCE:trusted-header}
+    user-id-header: ${SECURITY_USER_ID_HEADER:X-User-Id}
+    tenant-id-header: ${SECURITY_TENANT_ID_HEADER:X-Tenant-Id}
+    roles-header: ${SECURITY_ROLES_HEADER:X-User-Roles}
+    default-tenant: ${SECURITY_DEFAULT_TENANT:default}
+    allow-anonymous: ${SECURITY_ALLOW_ANONYMOUS:false}
+    dev-user-id: ${SECURITY_DEV_USER_ID:}

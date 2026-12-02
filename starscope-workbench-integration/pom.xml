@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.starscope</groupId>
+        <artifactId>starscope-workbench</artifactId>
+        <version>1.0.0-SNAPSHOT</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+
+    <artifactId>starscope-workbench-integration</artifactId>
+    <name>starscope-workbench-integration</name>
+    <description>外部生态对接：A2A Client/Server、Nacos 发现、MCP 动态装配、Skill 多层仓库</description>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.starscope</groupId>
+            <artifactId>starscope-workbench-agent-core</artifactId>
+        </dependency>
+
+        <!-- A2A：把远程 Agent 包装成本地 Agent，以及把本地 ReActAgent 暴露为 A2A Server -->
+        <dependency>
+            <groupId>io.agentscope</groupId>
+            <artifactId>agentscope-extensions-a2a-client</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.agentscope</groupId>
+            <artifactId>agentscope-extensions-a2a-server</artifactId>
+        </dependency>
+        <!-- 启动即注册的 A2A Server 自动配置 -->
+        <dependency>
+            <groupId>io.agentscope</groupId>
+            <artifactId>agentscope-a2a-spring-boot-starter</artifactId>
+        </dependency>
+
+        <!-- NacosAgentCardResolver：从 Nacos 注册中心发现外部业务智能体 -->
+        <dependency>
+            <groupId>io.agentscope</groupId>
+            <artifactId>agentscope-extensions-nacos-a2a</artifactId>
+        </dependency>
+
+        <!-- Skill 仓库：Git / Nacos / MySQL 三层市场，叠加 workspace 与 classpath 两层 -->
+        <dependency>
+            <groupId>io.agentscope</groupId>
+            <artifactId>agentscope-extensions-skill-git-repository</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.agentscope</groupId>
+            <artifactId>agentscope-extensions-nacos-skill</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.agentscope</groupId>
+            <artifactId>agentscope-extensions-skill-mysql-repository</artifactId>
+        </dependency>
+
+        <!-- MCP 的 McpClientBuilder / McpClientWrapper 在 agentscope-core 内，无需额外依赖 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter</artifactId>
+        </dependency>
+    </dependencies>
+</project>
