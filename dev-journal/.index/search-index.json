@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-02T17:28:49",
+  "generated": "2026-12-02T17:59:09",
   "journal_root": "D:/study/01_project/work/starscope/starscope-workbench/dev-journal",
-  "count": 86,
+  "count": 106,
   "entries": [
     {
       "path": "00-overview/项目总览.md",
@@ -17,8 +17,8 @@
           "project"
         ]
       },
-      "snippet": "# 项目总览 ## 基本信息 - 项目名称：starscope-workbench - 技术栈：AgentScope Java 2.0.5 / Spring Boot 3.4.5 / JDK 17 / Maven 多模块 / PostgreSQL - 开发过程记录：仓库内 dev-journal Markdown；不访问 Basic Memory 或 Obsidian vault ## 活跃上下文 - **最近进展**：M0-1 至 M0-5 全部锁定（spec-locked）；M0-6 Gate A-G 已锁定，待 Gate H 模块最终确认。 - **当前焦点**：确认锁定 M0-6 结构化结果输出模块（Gate H）。 - **下一步**：完成 M0-5 Gate A-H，再依次澄清 M0-6 结构化输出、M0-7 报告生成；全部模块确认后生成 M0 需求说明书。 ## 模块地图 | 模块 | 当前状态 | |------|---------| | M0-1 模型连接配置 | spec-locked, implementation pending | | M0-2 聊天与会话 |",
-      "mtime": "2026-12-02T17:28:44",
+      "snippet": "# 项目总览 ## 基本信息 - 项目名称：starscope-workbench - 技术栈：AgentScope Java 2.0.5 / Spring Boot 3.4.5 / JDK 17 / Maven 多模块 / PostgreSQL - 开发过程记录：仓库内 dev-journal Markdown；不访问 Basic Memory 或 Obsidian vault ## 活跃上下文 - **最近进展**：M0-1 至 M0-7 全部 spec-locked；M0 需求说明书 v1.0 已生成（`docs/M0-需求说明书.md`），待评审。 - **当前焦点**：评审需求说明书；确认 M0-1/M0-2 物理表名后进入实现阶段。 - **下一步**：评审并冻结需求说明书，按 M0-1 → M0-7 顺序实现；Flyway DDL 由用户手动执行。 ## 模块地图 | 模块 | 当前状态 | |------|---------| | M0-1 模型连接配置 | spec-locked, implementation pending | | M0-2 聊天与会话 | spe",
+      "mtime": "2026-12-02T17:59:03",
       "links": []
     },
     {
@@ -204,12 +204,12 @@
       "fm": {
         "type": "module",
         "module_id": "M0-6",
-        "status": "in-progress",
+        "status": "spec-locked",
         "changes": [],
-        "iterations": "8",
+        "iterations": "9",
         "sessions": "1",
         "last_touched": "2026-12-02",
-        "open_issues": "1",
+        "open_issues": "0",
         "tags": [
           "module",
           "m0",
@@ -217,7 +217,7 @@
         ]
       },
       "snippet": "# M0-6 结构化结果输出 ## 描述 为聊天回复与任务结果提供固定结构输出（模板选择 → 模型按模板生成 → 校验 → 结构化展示与存储），供员工复核与 M0-7 报告生成消费。 ## 已锁定定位与边界（Gate A） - 用户与场景：员工需要可复用、可核对的固定结构结果（信息提取、对比表、要点/待办），供复核与 M0-7 报告消费。 - 主路径：聊天/任务中选择模板 → 模型生成 → 校验/修复 → 结构化展示并保存 → M0-7 消费。 - 模板仅 ADMIN 预定义，员工只选用；M0 不做用户自定义 Schema。 - 聊天与任务均支持；员工主动选择模板，不自动识别。 - 边界：M0-6 负责模板、生成约束、校验、渲染、存储；不做文件/知识库/编排与报告排版导出。 ## 已锁定数据对象（Gate B） - output_template：租户级、ADMIN 维护、name 唯一、version 递增、schema_definition/field_order JSONB、仅禁用不删除；历史结果存 schema 快照。 - Schema 子集：object 根 + string",
-      "mtime": "2026-12-02T17:28:43",
+      "mtime": "2026-12-02T17:33:52",
       "links": [
         "17-18-m0多agent模块锁定",
         "17-18-m0结构化-gate-a",
@@ -235,8 +235,72 @@
         "17-27-m0结构化-gate-g",
         "17-28-m0结构化-gate-g锁定",
         "17-28-m0结构化-gate-h",
+        "17-33-m0结构化模块锁定",
         "m0开发"
       ]
+    },
+    {
+      "path": "01-modules/M0-7-报告生成.md",
+      "type": "module",
+      "title": "M0-7-报告生成",
+      "fm": {
+        "type": "module",
+        "module_id": "M0-7",
+        "status": "spec-locked",
+        "changes": [],
+        "iterations": "9",
+        "sessions": "1",
+        "last_touched": "2026-12-02",
+        "open_issues": "0",
+        "tags": [
+          "module",
+          "m0",
+          "report"
+        ]
+      },
+      "snippet": "# M0-7 报告生成 ## 描述 基于 M0-6 结构化结果与 M0-5 任务结果，按 ADMIN 预定义报告模板生成报告草稿，支持预览与 DOCX 导出。 ## 已锁定定位与边界（Gate A） - 用户与场景：员工基于结构化结果/任务结果撰写周期或专题报告，解决手工汇总、口径不一致与公文格式耗时。 - 主路径：选模板 → 选数据来源（M0-6/M0-5）→ 生成草稿 → 预览 → 导出。 - 模板仅 ADMIN 预定义，员工只选用；M0 不做用户自定义模板。 - 数据来源仅 M0-6 结构化结果与 M0-5 任务结果，不直接读文件/知识库/聊天。 - 导出 DOCX（Word），PDF/Markdown 延后；导出直接下载不入 M0-3 文件库；元数据存 PostgreSQL。 - 边界：M0-7 负责模板、组装、生成、预览、导出；不负责数据生成与文件/知识库。 ## 已锁定数据对象（Gate B） - report_template：租户级、ADMIN 维护、一层有序章节（key/title/instruction/required）、version 递增、仅禁用；报告保存模板",
+      "mtime": "2026-12-02T17:56:29",
+      "links": [
+        "17-33-m0报告-gate-a",
+        "17-33-m0结构化模块锁定",
+        "17-41-m0报告-gate-a锁定",
+        "17-41-m0报告-gate-b",
+        "17-44-m0报告-gate-b锁定",
+        "17-44-m0报告-gate-c",
+        "17-48-m0报告-gate-c锁定",
+        "17-48-m0报告-gate-d",
+        "17-49-m0报告-gate-d锁定",
+        "17-49-m0报告-gate-e",
+        "17-50-m0报告-gate-e锁定",
+        "17-50-m0报告-gate-f",
+        "17-51-m0报告-gate-f锁定",
+        "17-51-m0报告-gate-g",
+        "17-53-m0报告-gate-g锁定",
+        "17-53-m0报告-gate-h",
+        "17-56-m0报告模块锁定",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "01-modules/仓库托管.md",
+      "type": "module",
+      "title": "仓库托管",
+      "fm": {
+        "type": "module",
+        "module_id": "repo-hosting",
+        "status": "done",
+        "changes": [],
+        "iterations": "1",
+        "sessions": "1",
+        "last_touched": "2026-12-02",
+        "open_issues": "0",
+        "tags": [
+          "module"
+        ]
+      },
+      "snippet": "# 仓库托管 ## 描述 项目 Git 仓库初始化与远端托管：.gitignore 规则、首次提交、远端推送（GitHub，经本地代理）。 ## 迭代记录 | 次数 | 日期 | 意图 | 结果 | |------|------|------|------| | 1 | 2026-12-02 | 初始化 git 仓库并推送到 GitHub（origin=stepfly/starscope，经 mihomo 7890 代理） | completed | ## 遗留问题 - 工作区存在 0 字节误建空文件 `dev-journal/02-logs/details/2026-12-02/14`，待用户确认后删除 - 仓库代理配置为仓库级（http.proxy=http://127.0.0.1:7890），代理地址变化时需更新",
+      "mtime": "2026-12-02T17:43:07",
+      "links": []
     },
     {
       "path": "02-logs/2026-12-01.md",
@@ -273,7 +337,7 @@
         ]
       },
       "snippet": "# 2026-12-02 开发日志 ## 记录 - [08:51] **[M0-2-聊天与会话]** intent: 锁定聊天模块 Gate E | 要点: 纯空白消息拒绝并提示不能为空；有个人默认模型时新会话自动预选 | 结果: pending → [[08-51-m0聊天gate-e锁定]] - [08:56] **[M0-2-聊天与会话]** intent: 锁定聊天模块 Gate F | 要点: 浏览器断开取消模型调用；数据库运行中断连时停止并标记失败/中止 | 结果: pending → [[08-56-m0聊天gate-f锁定]] - [09:02] **[M0-2-聊天与会话]** intent: 确认 Gate G API 和消息表草案 | 要点: 接受 REST 会话管理、AG-UI 流式发送和持久化消息字段 | 结果: pending → [[09-02-m0聊天gate-g契约]] - [09:11] **[M0-2-聊天与会话]** intent: 锁定聊天 REST 字段与访问控制 | 要点: 确认创建/列表响应、稳定游标分页及 tenant/user 服务端",
-      "mtime": "2026-12-02T17:28:42",
+      "mtime": "2026-12-02T17:59:03",
       "links": [
         "08-51-m0聊天gate-e锁定",
         "08-56-m0聊天gate-f锁定",
@@ -350,6 +414,24 @@
         "17-27-m0结构化-gate-g",
         "17-28-m0结构化-gate-g锁定",
         "17-28-m0结构化-gate-h",
+        "17-33-m0报告-gate-a",
+        "17-33-m0结构化模块锁定",
+        "17-41-m0报告-gate-a锁定",
+        "17-41-m0报告-gate-b",
+        "17-44-m0报告-gate-b锁定",
+        "17-44-m0报告-gate-c",
+        "17-48-m0报告-gate-c锁定",
+        "17-48-m0报告-gate-d",
+        "17-49-m0报告-gate-d锁定",
+        "17-49-m0报告-gate-e",
+        "17-50-m0报告-gate-e锁定",
+        "17-50-m0报告-gate-f",
+        "17-51-m0报告-gate-f锁定",
+        "17-51-m0报告-gate-g",
+        "17-53-m0报告-gate-g锁定",
+        "17-53-m0报告-gate-h",
+        "17-56-m0报告模块锁定",
+        "17-58-m0需求说明书生成",
         "m0文件对象缺失待确认"
       ]
     },
@@ -1932,19 +2014,390 @@
       "links": []
     },
     {
+      "path": "02-logs/details/2026-12-02/17-33-m0报告-gate-a.md",
+      "type": "log-detail",
+      "title": "17-33-m0报告-gate-a",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "17:33",
+        "module": "M0-7-报告生成",
+        "intent": "开始 Gate A 定位澄清",
+        "result": "pending",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 17:33 · M0-7 · 报告生成 Gate A ## 诉求 - 澄清报告生成的用户、场景、主路径、模板来源与导出格式。 ## 过程与动作 - 提出定位草案：员工基于 M0-6 结构化结果/M0-5 任务结果，选择 ADMIN 预定义报告模板生成草稿，预览后导出。 - 边界草案：M0-7 负责模板、组装、生成、预览、导出；数据由 M0-5/6 产出，不负责文件/知识库/聊天。 - 待确认：数据来源、模板来源、导出格式与导出文件归属。 ## 结果 - pending：等待用户确认 Gate A。",
+      "mtime": "2026-12-02T17:33:50",
+      "links": []
+    },
+    {
+      "path": "02-logs/details/2026-12-02/17-33-m0结构化模块锁定.md",
+      "type": "log-detail",
+      "title": "17-33-m0结构化模块锁定",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "17:33",
+        "module": "M0-6-结构化结果输出",
+        "intent": "用户确认锁定结构化结果输出模块",
+        "result": "completed",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 17:33 · M0-6 · 模块锁定 ## 诉求 - 确认锁定 M0-6 结构化结果输出。 ## 过程与动作 - 用户确认 Gate H；Gate A-H 全部锁定，模块状态转 spec-locked。 - 转入 M0-7 报告生成 Gate A。 ## 结果 - completed：M0-6 锁定；下一步 M0-7 Gate A。 ## 相关 - 模块: [[M0-6-结构化结果输出]] - 提示词: [[m0开发]]",
+      "mtime": "2026-12-02T17:33:49",
+      "links": [
+        "M0-6-结构化结果输出",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "02-logs/details/2026-12-02/17-41-m0报告-gate-a锁定.md",
+      "type": "log-detail",
+      "title": "17-41-m0报告-gate-a锁定",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "17:41",
+        "module": "M0-7-报告生成",
+        "intent": "锁定报告生成 Gate A 定位",
+        "result": "completed",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 17:41 · M0-7 · Gate A 锁定 ## 诉求 - 确认报告生成的用户、场景、主路径、模板来源、数据来源与导出。 ## 过程与动作 - 认可主路径：选模板 → 选数据来源（M0-6 结构化结果/M0-5 任务结果）→ 生成草稿 → 预览 → 导出。 - 确认模板仅 ADMIN 预定义，员工只选用。 - 确认数据来源仅 M0-5/6，不直接读文件/知识库/聊天。 - 确认导出 DOCX（Word），PDF/Markdown 延后；导出直接下载不入文件库；元数据存 PostgreSQL。 ## 结果 - completed：Gate A 锁定；进入 Gate B 报告模板与对象。 ## 相关 - 模块: [[M0-7-报告生成]] - 提示词: [[m0开发]]",
+      "mtime": "2026-12-02T17:41:33",
+      "links": [
+        "M0-7-报告生成",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "02-logs/details/2026-12-02/17-41-m0报告-gate-b.md",
+      "type": "log-detail",
+      "title": "17-41-m0报告-gate-b",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "17:41",
+        "module": "M0-7-报告生成",
+        "intent": "澄清报告模板与报告对象",
+        "result": "pending",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 17:41 · M0-7 · Gate B 模板与报告对象 ## 诉求 - 确认 report_template 与 report 对象、数据源快照、章节结构与存储。 ## 过程与动作 - 提出模板：租户级、ADMIN 维护、一层有序章节（标题+写作要求）、版本递增、仅禁用。 - 提出报告：模板快照、来源引用+来源快照、状态 GENERATING/READY/FAILED、分章节文本 JSONB。 - 提出数据源：报告级多选 M0-6 结果/M0-5 任务，不做逐章节绑定。 - 提出快照：生成时固化来源快照，重生成用同一快照；仅最新内容。 - 待确认：对象字段、章节层级、快照与存储。 ## 结果 - pending：等待用户确认 Gate B。",
+      "mtime": "2026-12-02T17:41:34",
+      "links": []
+    },
+    {
+      "path": "02-logs/details/2026-12-02/17-44-m0报告-gate-b锁定.md",
+      "type": "log-detail",
+      "title": "17-44-m0报告-gate-b锁定",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "17:44",
+        "module": "M0-7-报告生成",
+        "intent": "锁定报告模板与报告对象",
+        "result": "completed",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 17:44 · M0-7 · Gate B 锁定 ## 诉求 - 确认模板、报告对象、数据源快照、章节结构与存储。 ## 过程与动作 - 确认模板租户级、ADMIN 维护、一层有序章节、版本递增、快照、仅禁用。 - 确认报告对象字段：模板快照、来源引用+快照、分章节内容、状态、attempt_count。 - 确认报告级多选数据源、无逐章节绑定、生成固化快照、重生成同快照。 - 确认章节仅一层，无嵌套/图表/附件。 - 确认 PostgreSQL JSONB 存储，DOCX 按需导出，仅最新内容。 ## 结果 - completed：Gate B 锁定；进入 Gate C 生命周期与权限流转。 ## 相关 - 模块: [[M0-7-报告生成]] - 提示词: [[m0开发]]",
+      "mtime": "2026-12-02T17:44:35",
+      "links": [
+        "M0-7-报告生成",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "02-logs/details/2026-12-02/17-44-m0报告-gate-c.md",
+      "type": "log-detail",
+      "title": "17-44-m0报告-gate-c",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "17:44",
+        "module": "M0-7-报告生成",
+        "intent": "澄清报告生命周期与权限流转",
+        "result": "pending",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 17:44 · M0-7 · Gate C 生命周期与权限流转 ## 诉求 - 确认模板/报告权限、模板停用、人工编辑、来源快照与并发删除。 ## 过程与动作 - 提出：模板仅 ADMIN；报告仅创建者操作；ADMIN 不读内容；数据源限本人。 - 提出：模板停用停止新报告、旧报告可读、重生成 409；版本不影响历史。 - 提出：READY 报告支持逐章节编辑后导出；编辑不触发模型；重生成覆盖编辑。 - 提出：来源删除/权限收回不影响报告与重生成（快照）。 - 提出：单报告单并发、每用户最多 3 个生成中报告、物理删除无文件清理。 ## 结果 - pending：等待用户确认 Gate C。",
+      "mtime": "2026-12-02T17:44:35",
+      "links": []
+    },
+    {
+      "path": "02-logs/details/2026-12-02/17-48-m0报告-gate-c锁定.md",
+      "type": "log-detail",
+      "title": "17-48-m0报告-gate-c锁定",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "17:48",
+        "module": "M0-7-报告生成",
+        "intent": "锁定报告生命周期与权限流转",
+        "result": "completed",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 17:48 · M0-7 · Gate C 锁定 ## 诉求 - 确认模板/报告权限、模板停用、人工编辑、来源快照与并发删除。 ## 过程与动作 - 确认模板仅 ADMIN、报告仅 owner、ADMIN 不读内容、数据源限本人。 - 确认模板停用停止新报告、旧报告可读、重生成 409、版本不影响历史。 - 确认 READY 可逐章节编辑、不触发模型、重生成覆盖需确认。 - 确认来源快照：来源删除/权限收回不影响报告与重生成。 - 确认单报告单并发、每用户最多 3 个生成中、物理删除无文件清理。 ## 结果 - completed：Gate C 锁定；进入 Gate D 界面与交互。 ## 相关 - 模块: [[M0-7-报告生成]] - 提示词: [[m0开发]]",
+      "mtime": "2026-12-02T17:49:03",
+      "links": [
+        "M0-7-报告生成",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "02-logs/details/2026-12-02/17-48-m0报告-gate-d.md",
+      "type": "log-detail",
+      "title": "17-48-m0报告-gate-d",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "17:48",
+        "module": "M0-7-报告生成",
+        "intent": "澄清报告生成界面与交互",
+        "result": "pending",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 17:48 · M0-7 · Gate D 界面与交互 ## 诉求 - 确认模板管理、报告列表/创建/详情、数据源选择与编辑导出交互。 ## 过程与动作 - 提出页面：ReportTemplateAdminPage、ReportListPage、ReportCreate、ReportDetail、DataSourcePicker。 - 提出创建：选模板 + 多选本人结构化结果/已完成任务 + 可选标题。 - 提出详情：分章节纯文本编辑与保存、预览、未保存提醒、重生成二次确认。 - 提出导出：READY 导出 DOCX，文件名默认标题。 - 提出状态交互：GENERATING 禁编辑/导出，FAILED 重试，模板停用不可选。 ## 结果 - pending：等待用户确认 Gate D。",
+      "mtime": "2026-12-02T17:49:03",
+      "links": []
+    },
+    {
+      "path": "02-logs/details/2026-12-02/17-49-m0报告-gate-d锁定.md",
+      "type": "log-detail",
+      "title": "17-49-m0报告-gate-d锁定",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "17:49",
+        "module": "M0-7-报告生成",
+        "intent": "锁定报告生成界面与交互",
+        "result": "completed",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 17:49 · M0-7 · Gate D 锁定 ## 诉求 - 确认模板管理、列表/创建/详情、数据源选择与编辑导出交互。 ## 过程与动作 - 确认 5 个界面：模板管理、报告列表、创建、详情、数据源选择器。 - 确认创建：选模板 + 多选本人来源 + 可选标题，生成中进详情。 - 确认详情：分章节纯文本编辑/保存/预览、未保存提醒、重生成覆盖确认。 - 确认导出仅 READY、DOCX、文件名默认标题。 - 确认状态与空态：GENERATING 禁编辑导出、FAILED 重试、无模板/来源禁用创建。 ## 结果 - completed：Gate D 锁定；进入 Gate E 生成与导出规则。 ## 相关 - 模块: [[M0-7-报告生成]] - 提示词: [[m0开发]]",
+      "mtime": "2026-12-02T17:50:04",
+      "links": [
+        "M0-7-报告生成",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "02-logs/details/2026-12-02/17-49-m0报告-gate-e.md",
+      "type": "log-detail",
+      "title": "17-49-m0报告-gate-e",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "17:49",
+        "module": "M0-7-报告生成",
+        "intent": "澄清报告生成与导出规则",
+        "result": "pending",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 17:49 · M0-7 · Gate E 生成与导出规则 ## 诉求 - 确认生成调用方式、限额、失败保留、DOCX 格式与提示注入防护。 ## 过程与动作 - 提出逐章节顺序生成，携带来源快照与前序章节；单节 60s、整体 5min。 - 提出 ≤10 章节、单节 ≤5000 字、整份 ≤50000 字、来源快照 ≤100k。 - 提出任一章节失败报告 FAILED 并保留已完成章节，不自动重试。 - 提出 DOCX 标题/章节/正文基础样式与文件名清洗；仅导出已保存内容。 - 提出来源内容按数据隔离、提示注入防护、DOCX 转义。 ## 结果 - pending：等待用户确认 Gate E。",
+      "mtime": "2026-12-02T17:50:04",
+      "links": []
+    },
+    {
+      "path": "02-logs/details/2026-12-02/17-50-m0报告-gate-e锁定.md",
+      "type": "log-detail",
+      "title": "17-50-m0报告-gate-e锁定",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "17:50",
+        "module": "M0-7-报告生成",
+        "intent": "锁定报告生成与导出规则",
+        "result": "completed",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 17:50 · M0-7 · Gate E 锁定 ## 诉求 - 确认生成方式、限额、失败保留、DOCX 样式与防注入。 ## 过程与动作 - 确认逐章节顺序生成，携带来源快照与前序章节；60s/5min 超时。 - 确认 ≤10 章节、单节 ≤5k、整份 ≤50k、来源 ≤100k。 - 确认任一章节失败报告 FAILED 并保留已完成章节，不自动重试，FAILED 不可导出。 - 确认 DOCX 基础样式、仅导出已保存内容、文件名清洗。 - 确认数据/指令分离防注入、纯文本转义、标题仅来自模板。 ## 结果 - completed：Gate E 锁定；进入 Gate F 故障与恢复。 ## 相关 - 模块: [[M0-7-报告生成]] - 提示词: [[m0开发]]",
+      "mtime": "2026-12-02T17:51:02",
+      "links": [
+        "M0-7-报告生成",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "02-logs/details/2026-12-02/17-50-m0报告-gate-f.md",
+      "type": "log-detail",
+      "title": "17-50-m0报告-gate-f",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "17:50",
+        "module": "M0-7-报告生成",
+        "intent": "澄清报告生成故障与恢复",
+        "result": "pending",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 17:50 · M0-7 · Gate F 故障与恢复 ## 诉求 - 确认模型/超时、DB、重启、运行中变更、导出失败与编辑冲突规则。 ## 过程与动作 - 提出：模型/超时/章节失败 → 报告 FAILED 保留已完成章节，手动重生成。 - 提出：DB 故障写操作 503，恢复对账 GENERATING→FAILED。 - 提出：重启对账所有 GENERATING→FAILED，不自动恢复。 - 提出：模板停用/更新不影响进行中生成（快照）；来源变更不影响报告。 - 提出：DOCX 导出失败不改报告状态可重试；编辑保存使用 updated_at 校验，冲突 409。 ## 结果 - pending：等待用户确认 Gate F。",
+      "mtime": "2026-12-02T17:51:03",
+      "links": []
+    },
+    {
+      "path": "02-logs/details/2026-12-02/17-51-m0报告-gate-f锁定.md",
+      "type": "log-detail",
+      "title": "17-51-m0报告-gate-f锁定",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "17:51",
+        "module": "M0-7-报告生成",
+        "intent": "锁定报告生成故障与恢复",
+        "result": "completed",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 17:51 · M0-7 · Gate F 锁定 ## 诉求 - 确认模型/超时、DB、重启、运行中变更、导出失败与编辑冲突规则。 ## 过程与动作 - 确认模型/超时/章节失败 → FAILED 保留已完成，手动重生成。 - 确认 DB 故障写/导出 503，恢复对账 GENERATING→FAILED。 - 确认重启对账所有 GENERATING→FAILED，不自动恢复。 - 确认模板/来源快照不受运行中变更影响；模型删除后重生成 409。 - 确认导出失败状态不变可重试；编辑保存乐观锁冲突 409。 ## 结果 - completed：Gate F 锁定；进入 Gate G API 与数据表契约。 ## 相关 - 模块: [[M0-7-报告生成]] - 提示词: [[m0开发]]",
+      "mtime": "2026-12-02T17:51:44",
+      "links": [
+        "M0-7-报告生成",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "02-logs/details/2026-12-02/17-51-m0报告-gate-g.md",
+      "type": "log-detail",
+      "title": "17-51-m0报告-gate-g",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "17:51",
+        "module": "M0-7-报告生成",
+        "intent": "澄清报告 REST、数据表与导出契约",
+        "result": "pending",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 17:51 · M0-7 · Gate G API 与数据表契约 ## 诉求 - 确认模板/报告/来源选择/导出 API、两表、错误码与轮询。 ## 过程与动作 - 提出模板 API：admin GET/POST/PATCH（无删除，章节变更 version+1）；员工只读启用。 - 提出报告 API：POST 202、GET 列表/详情、PATCH 编辑乐观锁、DELETE、regenerate、export DOCX。 - 提出来源选择 API：GET /report-sources 聚合本人 READY 结果与 COMPLETED 任务，不改 M0-5/6 契约。 - 提出两表：workbench_report_template、workbench_report（快照/内容/状态）；导出不落库。 - 提出轮询与错误码 400/401/403/404/409/422/503，导出失败 500/503。 ## 结果 - pending：等待用户确认 Gate G。",
+      "mtime": "2026-12-02T17:51:45",
+      "links": []
+    },
+    {
+      "path": "02-logs/details/2026-12-02/17-53-m0报告-gate-g锁定.md",
+      "type": "log-detail",
+      "title": "17-53-m0报告-gate-g锁定",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "17:53",
+        "module": "M0-7-报告生成",
+        "intent": "锁定报告 API、数据表与导出契约",
+        "result": "completed",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 17:53 · M0-7 · Gate G 锁定 ## 诉求 - 确认模板/报告/来源 API、两表、错误码与轮询。 ## 过程与动作 - 确认模板 API：admin 无删除、章节变更 version+1；员工只读启用。 - 确认报告 API：202 创建、列表/详情、PATCH 乐观锁、删除、重生成、DOCX 导出。 - 确认 report-sources 聚合接口不改 M0-5/6 契约。 - 确认两表结构与导出不落库。 - 确认轮询与错误码 400/401/403/404/409/422/503，导出失败 500/503。 ## 结果 - completed：Gate G 锁定；进入 Gate H 模块最终锁定。 ## 相关 - 模块: [[M0-7-报告生成]] - 提示词: [[m0开发]]",
+      "mtime": "2026-12-02T17:53:41",
+      "links": [
+        "M0-7-报告生成",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "02-logs/details/2026-12-02/17-53-m0报告-gate-h.md",
+      "type": "log-detail",
+      "title": "17-53-m0报告-gate-h",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "17:53",
+        "module": "M0-7-报告生成",
+        "intent": "请求锁定 M0-7 报告生成模块",
+        "result": "pending",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 17:53 · M0-7 · Gate H 模块锁定确认 ## 诉求 - 汇总 Gate A-G 并确认锁定整个模块。 ## 过程与动作 - 复述定位、对象、生命周期、界面、生成导出、故障恢复、API/数据表。 - 请求用户确认 Gate H。 ## 结果 - pending：等待用户确认锁定 M0-7。",
+      "mtime": "2026-12-02T17:53:41",
+      "links": []
+    },
+    {
+      "path": "02-logs/details/2026-12-02/17-56-m0报告模块锁定.md",
+      "type": "log-detail",
+      "title": "17-56-m0报告模块锁定",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "17:56",
+        "module": "M0-7-报告生成",
+        "intent": "用户确认锁定报告生成模块",
+        "result": "completed",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 17:56 · M0-7 · 模块锁定 ## 诉求 - 确认锁定 M0-7 报告生成。 ## 过程与动作 - 用户确认 Gate H；Gate A-H 全部锁定，模块状态转 spec-locked。 - M0-1 至 M0-7 七个模块全部锁定。 - 进入 M0 需求说明书汇总。 ## 结果 - completed：M0-7 锁定；M0 规格阶段完成，开始生成需求说明书。 ## 相关 - 模块: [[M0-7-报告生成]] - 提示词: [[m0开发]]",
+      "mtime": "2026-12-02T17:56:28",
+      "links": [
+        "M0-7-报告生成",
+        "m0开发"
+      ]
+    },
+    {
+      "path": "02-logs/details/2026-12-02/17-58-m0需求说明书生成.md",
+      "type": "log-detail",
+      "title": "17-58-m0需求说明书生成",
+      "fm": {
+        "type": "log-detail",
+        "date": "2026-12-02",
+        "time": "17:58",
+        "module": "cross",
+        "intent": "汇总生成 M0 需求说明书",
+        "result": "completed",
+        "tags": [
+          "log"
+        ]
+      },
+      "snippet": "# 17:58 · M0 · 需求说明书 v1.0 ## 诉求 - 7 个模块规格全部锁定后，汇总为可评审的需求说明书。 ## 过程与动作 - 汇总 M0-1 ~ M0-7 的 Gate A-G 锁定内容、通用约定、数据表与 API 清单。 - 输出 `docs/M0-需求说明书.md`（v1.0，416 行，待评审）。 - 标注待决项：M0-1/M0-2 物理表名、DDL 手动执行、生产身份方案、联调排期。 ## 结果 - completed：需求说明书 v1.0 已生成，待评审。 ## 相关 - 提示词: [[m0开发]]",
+      "mtime": "2026-12-02T17:59:03",
+      "links": [
+        "m0开发"
+      ]
+    },
+    {
       "path": "03-prompts/m0开发.md",
       "type": "prompt",
       "title": "m0开发",
       "fm": {
         "type": "prompt",
-        "module": "M0-6-结构化结果输出",
+        "module": "M0-7-报告生成",
         "intent": "启动 M0 开发并按需求门禁澄清规格",
         "scope": "cross",
         "importance": "high",
         "context": "mixed",
         "constraints": "explicit",
         "examples": "no",
-        "iterations": "57",
+        "iterations": "66",
         "outcome": "pending",
         "date": "2026-12-01",
         "source": "codex",
@@ -1956,7 +2409,7 @@
         ]
       },
       "snippet": "# M0 开发 ## 原始提示词 ```text [$dev-process-capture](C:\\Users\\Administrator\\\\.codex\\\\skills\\\\dev-process-capture\\\\SKILL.md) 现在进行M0开发 ``` ## 迭代提示词 - 2026-12-02 08:51：纯空白消息：**拒绝并提示不能为空** ；有个人默认模型时：新会话**自动预选** - 2026-12-02 08:56：确认 M0-2 的浏览器意外断开和 PostgreSQL 运行中断连处理方式。 - 2026-12-02：接受 M0-2 会话 REST API、AG-UI 消息流路径和消息表字段草案。 - 2026-12-02 09:11：确认聊天创建/列表响应字段及 tenant/user 服务端隔离规则。 - 2026-12-02 09:14：确认聊天错误码、取消队列响应和服务端历史权威规则。 - 2026-12-02 09:18：确认聊天数据库锁、API 分页响应和 Vue 组件职责。 - 2026-12-02 09:20：确认 M0-2 聊天与会话模块 Ga",
-      "mtime": "2026-12-02T17:28:45",
+      "mtime": "2026-12-02T17:56:31",
       "links": [
         "08-51-m0聊天gate-e锁定",
         "08-56-m0聊天gate-f锁定",
